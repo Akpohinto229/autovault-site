@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" type="image/x-icon" href="../assets/images/fav.svg">
+    <title>Détail de la commande - AutoVault Admin</title>
+    <link rel="stylesheet" href="../assets/css/plugins/plugins.css">
+    <link rel="stylesheet" href="../assets/css/vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="../assets/fonts/rt-icon.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+
+<body class="admin-body">
+    <div class="admin-shell">
+        <aside class="admin-sidebar">
+            <div class="logo-area">
+                <a href="index.html"><img src="../assets/images/logo/logo-w.svg" alt="AutoVault"></a>
+            </div>
+            <ul class="admin-nav">
+                <li class="nav-section-label">Menu</li>
+                <li><a href="index.html"><i class="fa-solid fa-gauge"></i> Dashboard</a></li>
+                <li><a href="listings.html"><i class="fa-solid fa-car"></i> Annonces</a></li>
+                <li><a href="sales.html" class="active"><i class="fa-solid fa-cart-shopping"></i> Ventes</a></li>
+                <li><a href="appointments.html"><i class="fa-solid fa-calendar-check"></i> Rendez-vous</a></li>
+                <li><a href="payments.html"><i class="fa-solid fa-credit-card"></i> Paiements</a></li>
+                <li><a href="tickets.html"><i class="fa-solid fa-headset"></i> Support</a></li>
+                <li><a href="chat.html"><i class="fa-solid fa-comments"></i> Chat</a></li>
+                <li><a href="profile.html"><i class="fa-solid fa-gear"></i> Profil & Site</a></li>
+            </ul>
+            <div class="sidebar-footer">AutoVault Admin &middot; v1.0</div>
+        </aside>
+        <div class="admin-main">
+            <header class="admin-topbar">
+                <div class="search-box">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" placeholder="Rechercher...">
+                </div>
+                <div class="topbar-right">
+                    <a href="#" class="icon-btn"><i class="fa-regular fa-bell"></i><span class="dot"></span></a>
+                    <a href="#" class="icon-btn"><i class="fa-regular fa-envelope"></i></a>
+                    <a href="profile.html" class="profile-chip">
+                        <img src="../assets/images/team/01.webp" alt="Admin">
+                        <span>
+                            <span class="name" style="display:block;">Sarah Martinez</span>
+                            <span class="role">Administrateur</span>
+                        </span>
+                    </a>
+                </div>
+            </header>
+            <div class="admin-content">
+                <div class="admin-page-header">
+                    <div>
+                        <h1 id="order-title">Commande</h1>
+                        <div class="breadcrumb"><a href="index.html">Admin</a><span class="sep">/</span><a href="sales.html">Ventes</a><span class="sep">/</span><span id="order-breadcrumb"></span></div>
+                    </div>
+                    <div style="display:flex; gap:10px;">
+                        <select id="status-select" class="aform-control" style="height:42px; width:auto;">
+                            <option value="PENDING">En attente</option>
+                            <option value="PAID">Pay&eacute;e</option>
+                            <option value="PROCESSING">En traitement</option>
+                            <option value="DELIVERED">Livr&eacute;e</option>
+                            <option value="CANCELLED">Annul&eacute;e</option>
+                            <option value="REFUNDED">Rembours&eacute;e</option>
+                        </select>
+                        <button type="button" id="update-status-btn" class="abtn abtn-primary" style="border:none;"><i class="fa-solid fa-check"></i> Mettre &agrave; jour</button>
+                    </div>
+                </div>
+
+                <div style="display:flex; gap:22px; flex-wrap:wrap; align-items:flex-start;">
+                    <div class="acard" style="flex:2; min-width:360px;">
+                        <div class="acard-header">
+                            <h2 id="order-title2">Commande</h2>
+                            <span id="order-status-badge" class="abadge abadge-success">&hellip;</span>
+                        </div>
+                        <div class="atable-wrap">
+                            <table class="atable">
+                                <thead><tr><th>Article</th><th>Quantit&eacute;</th><th>Prix</th></tr></thead>
+                                <tbody id="order-items-tbody">
+                                    <tr><td colspan="3" class="hint">Chargement...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div style="display:flex; justify-content:flex-end; margin-top:18px; padding-top:18px; border-top:1px solid var(--color-border);">
+                            <div style="text-align:right;">
+                                <p style="font-size:13px; color:var(--color-body-2); margin:0 0 6px;">Total</p>
+                                <p id="order-total" style="font-family:var(--font-primary); font-size:24px; font-weight:700; color:var(--color-heading-1); margin:0;">&hellip;</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="flex:1; min-width:280px; display:flex; flex-direction:column; gap:22px;">
+                        <div class="acard">
+                            <div class="acard-header"><h2>Client</h2></div>
+                            <p id="cust-name" style="margin:0 0 6px; font-weight:600; color:var(--color-heading-1);">&hellip;</p>
+                            <p id="cust-email" style="margin:0 0 6px; font-size:13px;"></p>
+                            <p id="cust-phone" style="margin:0; font-size:13px;"></p>
+                        </div>
+                        <div class="acard">
+                            <div class="acard-header"><h2>Paiement</h2></div>
+                            <p id="payment-method" style="margin:0 0 6px; font-size:13px;">&hellip;</p>
+                            <p id="order-date" style="margin:0; font-size:13px; color:var(--color-body-2);"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/js/plugins/jquery.js"></script>
+    <script src="../assets/js/vendor/bootstrap.min.js"></script>
+    <script src="js/api.js"></script>
+    <script>
+        Auth.requireAuth();
+        fillUserChip();
+        document.querySelectorAll('.icon-btn[data-logout]').forEach(el => el.addEventListener('click', () => Auth.logout()));
+
+        const STATUS_LABEL = {
+            PENDING: ['En attente', 'abadge-warning'],
+            PAID: ['Payée', 'abadge-success'],
+            PROCESSING: ['En traitement', 'abadge-info'],
+            DELIVERED: ['Livrée', 'abadge-neutral'],
+            CANCELLED: ['Annulée', 'abadge-danger'],
+            REFUNDED: ['Remboursée', 'abadge-danger'],
+        };
+        const PAYMENT_LABEL = {
+            STRIPE: 'Stripe',
+            PAYPAL: 'PayPal',
+            OFFLINE: 'Paiement hors ligne',
+        };
+
+        const orderId = new URLSearchParams(location.search).get('id');
+        let currentOrder = null;
+
+        async function loadOrder() {
+            const { orders } = await apiFetch('/orders');
+            currentOrder = orders.find(o => String(o.id) === orderId);
+            if (!currentOrder) {
+                toast('Commande introuvable', 'error');
+                return;
+            }
+            const o = currentOrder;
+            document.getElementById('order-title').textContent = `Commande #${o.orderNumber}`;
+            document.getElementById('order-title2').textContent = `Commande #${o.orderNumber}`;
+            document.getElementById('order-breadcrumb').textContent = `#${o.orderNumber}`;
+            const [label, cls] = STATUS_LABEL[o.status] || ['—', 'abadge-neutral'];
+            document.getElementById('order-status-badge').textContent = label;
+            document.getElementById('order-status-badge').className = `abadge ${cls}`;
+            document.getElementById('status-select').value = o.status;
+
+            document.getElementById('order-items-tbody').innerHTML = o.items.map(it => `
+                <tr>
+                    <td class="cell-title">${it.title}</td>
+                    <td>${it.quantity}</td>
+                    <td>$${it.price.toLocaleString('fr-CA')}</td>
+                </tr>
+            `).join('');
+            document.getElementById('order-total').textContent = `$${o.total.toLocaleString('fr-CA')}`;
+
+            document.getElementById('cust-name').textContent = o.customerName;
+            document.getElementById('cust-email').innerHTML = `<i class="fa-regular fa-envelope" style="width:16px;"></i> ${o.customerEmail}`;
+            document.getElementById('cust-phone').innerHTML = o.customerPhone ? `<i class="fa-regular fa-phone" style="width:16px;"></i> ${o.customerPhone}` : '';
+
+            document.getElementById('payment-method').innerHTML = `<i class="fa-solid fa-credit-card" style="width:16px;"></i> ${PAYMENT_LABEL[o.paymentMethod] || o.paymentMethod}`;
+            document.getElementById('order-date').textContent = `Commande passée le ${new Date(o.createdAt).toLocaleString('fr-CA')}`;
+        }
+
+        document.getElementById('update-status-btn').addEventListener('click', async () => {
+            try {
+                await apiFetch(`/orders/${currentOrder.id}/status`, {
+                    method: 'PUT',
+                    body: JSON.stringify({ status: document.getElementById('status-select').value }),
+                });
+                toast('Statut mis à jour');
+                loadOrder();
+            } catch (err) {
+                toast(err.message, 'error');
+            }
+        });
+
+        loadOrder().catch(err => toast(err.message, 'error'));
+    </script>
+</body>
+
+</html>

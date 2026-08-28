@@ -1,0 +1,15 @@
+User-agent: *
+Allow: /
+Disallow: /cart.html
+Disallow: /checkout.html
+Disallow: /login.html
+Disallow: /register.html
+Disallow: /reset-password.html
+Disallow: /order-confirmation.html
+Disallow: /wishlist.html
+Disallow: /maintenance.html
+Disallow: /404.html
+Disallow: /403.html
+Disallow: /500.html
+
+Sitemap: https://your-domain.com/sitemap.xml

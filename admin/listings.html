@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" type="image/x-icon" href="../assets/images/fav.svg">
+    <title>Annonces - AutoVault Admin</title>
+    <link rel="stylesheet" href="../assets/css/plugins/plugins.css">
+    <link rel="stylesheet" href="../assets/css/vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="../assets/fonts/rt-icon.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+
+<body class="admin-body">
+    <div class="admin-shell">
+        <aside class="admin-sidebar">
+            <div class="logo-area">
+                <a href="index.html"><img src="../assets/images/logo/logo-w.svg" alt="AutoVault"></a>
+            </div>
+            <ul class="admin-nav">
+                <li class="nav-section-label">Menu</li>
+                <li><a href="index.html"><i class="fa-solid fa-gauge"></i> Dashboard</a></li>
+                <li><a href="listings.html" class="active"><i class="fa-solid fa-car"></i> Annonces</a></li>
+                <li><a href="sales.html"><i class="fa-solid fa-cart-shopping"></i> Ventes</a></li>
+                <li><a href="appointments.html"><i class="fa-solid fa-calendar-check"></i> Rendez-vous</a></li>
+                <li><a href="payments.html"><i class="fa-solid fa-credit-card"></i> Paiements</a></li>
+                <li><a href="tickets.html"><i class="fa-solid fa-headset"></i> Support</a></li>
+                <li><a href="chat.html"><i class="fa-solid fa-comments"></i> Chat</a></li>
+                <li><a href="profile.html"><i class="fa-solid fa-gear"></i> Profil & Site</a></li>
+            </ul>
+            <div class="sidebar-footer">AutoVault Admin &middot; v1.0</div>
+        </aside>
+        <div class="admin-main">
+            <header class="admin-topbar">
+                <div class="search-box">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" placeholder="Rechercher...">
+                </div>
+                <div class="topbar-right">
+                    <a href="#" class="icon-btn"><i class="fa-regular fa-bell"></i><span class="dot"></span></a>
+                    <a href="#" class="icon-btn"><i class="fa-regular fa-envelope"></i></a>
+                    <a href="profile.html" class="profile-chip">
+                        <img src="../assets/images/team/01.webp" alt="Admin">
+                        <span>
+                            <span class="name" style="display:block;">Sarah Martinez</span>
+                            <span class="role">Administrateur</span>
+                        </span>
+                    </a>
+                </div>
+            </header>
+            <div class="admin-content">
+                <div class="admin-page-header">
+                    <div>
+                        <h1>Annonces</h1>
+                        <div class="breadcrumb"><a href="index.html">Admin</a><span class="sep">/</span>Annonces</div>
+                    </div>
+                    <a href="listing-edit.html" class="abtn abtn-primary"><i class="fa-solid fa-plus"></i> Nouvelle annonce</a>
+                </div>
+
+                <div class="atabs nav" role="tablist">
+                    <a href="#tab-all" class="active" data-bs-toggle="tab" role="tab">Toutes (<span id="count-all">0</span>)</a>
+                    <a href="#tab-vehicles" data-bs-toggle="tab" role="tab">Véhicules (<span id="count-vehicles">0</span>)</a>
+                    <a href="#tab-parts" data-bs-toggle="tab" role="tab">Pièces (<span id="count-parts">0</span>)</a>
+                    <a href="#tab-drafts" data-bs-toggle="tab" role="tab">Brouillons (<span id="count-drafts">0</span>)</a>
+                    <a href="#tab-featured" data-bs-toggle="tab" role="tab">En vedette (<span id="count-featured">0</span>)</a>
+                </div>
+
+                <div class="tab-content">
+                    <div class="tab-pane fade show active" id="tab-all" role="tabpanel">
+                        <div class="acard">
+                            <div class="acard-header">
+                                <h2>Toutes les annonces</h2>
+                                <select class="aform-control abtn-sm" style="height:38px; width:auto;">
+                                    <option>Trier : Plus récent</option>
+                                    <option>Trier : Prix croissant</option>
+                                    <option>Trier : Prix décroissant</option>
+                                    <option>Trier : Plus vus</option>
+                                </select>
+                            </div>
+                    <div class="atable-wrap">
+                        <table class="atable">
+                            <thead>
+                                <tr>
+                                    <th><input type="checkbox"></th>
+                                    <th>Annonce</th><th>Type</th><th>Prix</th><th>Statut</th>
+                                    <th>Vedette</th><th>Vues</th><th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-all"><tr><td colspan="8" class="hint">Chargement...</td></tr></tbody>
+                        </table>
+                    </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="tab-vehicles" role="tabpanel">
+                        <div class="acard">
+                            <div class="acard-header">
+                                <h2>Véhicules</h2>
+                                <select class="aform-control abtn-sm" style="height:38px; width:auto;">
+                                    <option>Trier : Plus récent</option>
+                                    <option>Trier : Prix croissant</option>
+                                    <option>Trier : Prix décroissant</option>
+                                    <option>Trier : Plus vus</option>
+                                </select>
+                            </div>
+                    <div class="atable-wrap">
+                        <table class="atable">
+                            <thead>
+                                <tr>
+                                    <th><input type="checkbox"></th>
+                                    <th>Annonce</th><th>Type</th><th>Prix</th><th>Statut</th>
+                                    <th>Vedette</th><th>Vues</th><th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-vehicles"><tr><td colspan="8" class="hint">Chargement...</td></tr></tbody>
+                        </table>
+                    </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="tab-parts" role="tabpanel">
+                        <div class="acard">
+                            <div class="acard-header">
+                                <h2>Pièces détachées</h2>
+                                <select class="aform-control abtn-sm" style="height:38px; width:auto;">
+                                    <option>Trier : Plus récent</option>
+                                    <option>Trier : Prix croissant</option>
+                                    <option>Trier : Prix décroissant</option>
+                                    <option>Trier : Plus vus</option>
+                                </select>
+                            </div>
+                    <div class="atable-wrap">
+                        <table class="atable">
+                            <thead>
+                                <tr>
+                                    <th><input type="checkbox"></th>
+                                    <th>Annonce</th><th>Type</th><th>Prix</th><th>Statut</th>
+                                    <th>Vedette</th><th>Vues</th><th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-parts"><tr><td colspan="8" class="hint">Chargement...</td></tr></tbody>
+                        </table>
+                    </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="tab-drafts" role="tabpanel">
+                        <div class="acard">
+                            <div class="acard-header">
+                                <h2>Brouillons</h2>
+                                <select class="aform-control abtn-sm" style="height:38px; width:auto;">
+                                    <option>Trier : Plus récent</option>
+                                    <option>Trier : Prix croissant</option>
+                                    <option>Trier : Prix décroissant</option>
+                                    <option>Trier : Plus vus</option>
+                                </select>
+                            </div>
+                    <div class="atable-wrap">
+                        <table class="atable">
+                            <thead>
+                                <tr>
+                                    <th><input type="checkbox"></th>
+                                    <th>Annonce</th><th>Type</th><th>Prix</th><th>Statut</th>
+                                    <th>Vedette</th><th>Vues</th><th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-drafts"><tr><td colspan="8" class="hint">Chargement...</td></tr></tbody>
+                        </table>
+                    </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="tab-featured" role="tabpanel">
+                        <div class="acard">
+                            <div class="acard-header">
+                                <h2>En vedette</h2>
+                                <select class="aform-control abtn-sm" style="height:38px; width:auto;">
+                                    <option>Trier : Plus récent</option>
+                                    <option>Trier : Prix croissant</option>
+                                    <option>Trier : Prix décroissant</option>
+                                    <option>Trier : Plus vus</option>
+                                </select>
+                            </div>
+                    <div class="atable-wrap">
+                        <table class="atable">
+                            <thead>
+                                <tr>
+                                    <th><input type="checkbox"></th>
+                                    <th>Annonce</th><th>Type</th><th>Prix</th><th>Statut</th>
+                                    <th>Vedette</th><th>Vues</th><th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-featured"><tr><td colspan="8" class="hint">Chargement...</td></tr></tbody>
+                        </table>
+                    </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/js/plugins/jquery.js"></script>
+    <script src="../assets/js/vendor/bootstrap.min.js"></script>
+    <script src="js/api.js"></script>
+    <script>
+        Auth.requireAuth();
+        fillUserChip();
+        document.querySelectorAll('.icon-btn[data-logout]').forEach(el => el.addEventListener('click', () => Auth.logout()));
+
+        function statusBadge(l) {
+            if (l.publishStatus === 'DRAFT') return '<span class="abadge abadge-warning">Brouillon</span>';
+            if (l.status === 'Sold') return '<span class="abadge abadge-neutral">Vendu</span>';
+            return '<span class="abadge abadge-success">Publiée</span>';
+        }
+
+        function row(l) {
+            return `
+                <tr data-id="${l.id}">
+                    <td><input type="checkbox"></td>
+                    <td class="row-flex"><img class="cell-thumb" src="${resolveImg(l.photos[0]?.url)}" alt=""><span class="cell-title">${l.title}</span></td>
+                    <td>${l.type === 'VEHICLE' ? 'Véhicule' : 'Pièce'}</td>
+                    <td>$${l.price.toLocaleString('fr-CA')}</td>
+                    <td>${statusBadge(l)}</td>
+                    <td><label class="atoggle"><input type="checkbox" class="feature-toggle" data-id="${l.id}" ${l.featured ? 'checked' : ''}><span class="track"></span></label></td>
+                    <td>${l.views}</td>
+                    <td>
+                        <a href="listing-edit.html?id=${l.id}" class="abtn abtn-outline abtn-icon" title="Modifier"><i class="fa-regular fa-pen-to-square"></i></a>
+                        <a href="#" class="abtn abtn-danger-outline abtn-icon delete-btn" data-id="${l.id}" title="Supprimer"><i class="fa-regular fa-trash-can"></i></a>
+                    </td>
+                </tr>`;
+        }
+
+        function fillTable(id, list) {
+            const el = document.getElementById(id);
+            el.innerHTML = list.length
+                ? list.map(row).join('')
+                : '<tr><td colspan="8" class="hint">Aucune annonce.</td></tr>';
+        }
+
+        async function loadListings() {
+            const [pub, draft] = await Promise.all([
+                apiFetch('/listings'),
+                apiFetch('/listings?draft=true'),
+            ]);
+            const all = [...pub.listings, ...draft.listings];
+            const vehicles = all.filter(l => l.type === 'VEHICLE');
+            const parts = all.filter(l => l.type === 'PART');
+            const drafts = all.filter(l => l.publishStatus === 'DRAFT');
+            const featured = all.filter(l => l.featured);
+
+            fillTable('tbody-all', all);
+            fillTable('tbody-vehicles', vehicles);
+            fillTable('tbody-parts', parts);
+            fillTable('tbody-drafts', drafts);
+            fillTable('tbody-featured', featured);
+
+            document.getElementById('count-all').textContent = all.length;
+            document.getElementById('count-vehicles').textContent = vehicles.length;
+            document.getElementById('count-parts').textContent = parts.length;
+            document.getElementById('count-drafts').textContent = drafts.length;
+            document.getElementById('count-featured').textContent = featured.length;
+
+            attachRowHandlers();
+        }
+
+        function attachRowHandlers() {
+            document.querySelectorAll('.delete-btn').forEach(btn => {
+                btn.onclick = async (e) => {
+                    e.preventDefault();
+                    if (!confirm('Supprimer cette annonce ?')) return;
+                    try {
+                        await apiFetch(`/listings/${btn.dataset.id}`, { method: 'DELETE' });
+                        toast('Annonce supprimée');
+                        loadListings();
+                    } catch (err) {
+                        toast(err.message, 'error');
+                    }
+                };
+            });
+            document.querySelectorAll('.feature-toggle').forEach(chk => {
+                chk.onchange = async () => {
+                    try {
+                        await apiFetch(`/listings/${chk.dataset.id}`, {
+                            method: 'PUT',
+                            body: JSON.stringify({ featured: chk.checked }),
+                        });
+                        toast(chk.checked ? 'Mise en vedette' : 'Retirée de la vedette');
+                        loadListings();
+                    } catch (err) {
+                        chk.checked = !chk.checked;
+                        toast(err.message, 'error');
+                    }
+                };
+            });
+        }
+
+        loadListings().catch(err => toast(err.message, 'error'));
+    </script>
+</body>
+
+</html>

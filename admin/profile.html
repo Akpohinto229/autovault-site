@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" type="image/x-icon" href="../assets/images/fav.svg">
+    <title>Profil - AutoVault Admin</title>
+    <link rel="stylesheet" href="../assets/css/plugins/plugins.css">
+    <link rel="stylesheet" href="../assets/css/vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="../assets/fonts/rt-icon.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+
+<body class="admin-body">
+    <div class="admin-shell">
+        <aside class="admin-sidebar">
+            <div class="logo-area">
+                <a href="index.html"><img src="../assets/images/logo/logo-w.svg" alt="AutoVault"></a>
+            </div>
+            <ul class="admin-nav">
+                <li class="nav-section-label">Menu</li>
+                <li><a href="index.html"><i class="fa-solid fa-gauge"></i> Dashboard</a></li>
+                <li><a href="listings.html"><i class="fa-solid fa-car"></i> Annonces</a></li>
+                <li><a href="sales.html"><i class="fa-solid fa-cart-shopping"></i> Ventes</a></li>
+                <li><a href="appointments.html"><i class="fa-solid fa-calendar-check"></i> Rendez-vous</a></li>
+                <li><a href="payments.html"><i class="fa-solid fa-credit-card"></i> Paiements</a></li>
+                <li><a href="tickets.html"><i class="fa-solid fa-headset"></i> Support</a></li>
+                <li><a href="chat.html"><i class="fa-solid fa-comments"></i> Chat</a></li>
+                <li><a href="profile.html" class="active"><i class="fa-solid fa-gear"></i> Profil & Site</a></li>
+            </ul>
+            <div class="sidebar-footer">AutoVault Admin &middot; v1.0</div>
+        </aside>
+        <div class="admin-main">
+            <header class="admin-topbar">
+                <div class="search-box">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" placeholder="Rechercher...">
+                </div>
+                <div class="topbar-right">
+                    <a href="#" class="icon-btn"><i class="fa-regular fa-bell"></i><span class="dot"></span></a>
+                    <a href="#" class="icon-btn"><i class="fa-regular fa-envelope"></i></a>
+                    <a href="profile.html" class="profile-chip">
+                        <img src="../assets/images/team/01.webp" alt="Admin">
+                        <span>
+                            <span class="name" style="display:block;">Sarah Martinez</span>
+                            <span class="role">Administrateur</span>
+                        </span>
+                    </a>
+                </div>
+            </header>
+            <div class="admin-content">
+                <div class="admin-page-header">
+                    <div>
+                        <h1>Profil & coordonnées du site</h1>
+                        <div class="breadcrumb"><a href="index.html">Admin</a><span class="sep">/</span>Profil</div>
+                    </div>
+                    <button type="button" id="save-all-btn" class="abtn abtn-primary" style="border:none;"><i class="fa-solid fa-check"></i> Enregistrer les modifications</button>
+                </div>
+
+                <div class="atabs nav" role="tablist">
+                    <a href="#tab-profil" class="active" data-bs-toggle="tab" role="tab" aria-selected="true">Mon profil</a>
+                    <a href="#tab-coordonnees" data-bs-toggle="tab" role="tab" aria-selected="false">Coordonn&eacute;es du site</a>
+                    <a href="#tab-confidentialite" data-bs-toggle="tab" role="tab" aria-selected="false">Confidentialit&eacute;</a>
+                </div>
+
+                <div class="tab-content">
+                    <div class="tab-pane fade show active" id="tab-profil" role="tabpanel">
+                        <div class="acard" style="max-width:720px;">
+                            <div class="acard-header"><h2>Mon profil</h2></div>
+                            <div style="display:flex; align-items:center; gap:16px; margin-bottom:22px;">
+                                <img src="../assets/images/team/01.webp" alt="Admin" style="width:64px; height:64px; border-radius:50%; object-fit:cover;">
+                                <div>
+                                    <a href="#" class="abtn abtn-outline abtn-sm">Changer la photo</a>
+                                    <p class="hint" style="margin-top:8px;">JPG ou PNG, 2 Mo max.</p>
+                                </div>
+                            </div>
+                            <div class="aform-row">
+                                <div class="aform-group">
+                                    <label>Nom affich&eacute;</label>
+                                    <input type="text" id="profile-name" class="aform-control">
+                                </div>
+                                <div class="aform-group">
+                                    <label>Email de connexion</label>
+                                    <input type="email" id="profile-email" class="aform-control">
+                                </div>
+                            </div>
+                            <div class="aform-row" style="margin-bottom:0;">
+                                <div class="aform-group">
+                                    <label>Nouveau mot de passe</label>
+                                    <input type="password" id="profile-password" class="aform-control" placeholder="Laisser vide pour ne pas changer">
+                                </div>
+                                <div class="aform-group">
+                                    <label>Confirmer le mot de passe</label>
+                                    <input type="password" id="profile-password-confirm" class="aform-control" placeholder="Confirmer">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="tab-coordonnees" role="tabpanel">
+                        <div class="acard" style="max-width:720px;">
+                            <div class="acard-header"><h2>Coordonn&eacute;es publiques du site</h2></div>
+                            <p class="hint" style="margin-bottom:18px;">Affich&eacute;es dans l'en-t&ecirc;te, le pied de page et la page Contact du site.</p>
+                            <div class="aform-row">
+                                <div class="aform-group">
+                                    <label>T&eacute;l&eacute;phone principal</label>
+                                    <input type="text" id="site-phone" class="aform-control">
+                                </div>
+                                <div class="aform-group">
+                                    <label>Num&eacute;ro WhatsApp</label>
+                                    <input type="text" id="site-whatsapp" class="aform-control">
+                                </div>
+                            </div>
+                            <div class="aform-group">
+                                <label>Email de contact</label>
+                                <input type="email" id="site-email" class="aform-control">
+                            </div>
+                            <div class="aform-group">
+                                <label>Adresse</label>
+                                <input type="text" id="site-address" class="aform-control">
+                            </div>
+                            <div class="aform-group" style="margin-bottom:0;">
+                                <label>Horaires d'ouverture</label>
+                                <input type="text" id="site-hours" class="aform-control">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="tab-confidentialite" role="tabpanel">
+                        <div class="acard" style="max-width:560px;">
+                            <div class="acard-header"><h2>Confidentialit&eacute;</h2></div>
+                            <div class="aform-group">
+                                <label class="atoggle">
+                                    <input type="checkbox" id="site-show-phone">
+                                    <span class="track"></span>
+                                    <span class="toggle-label">Afficher le num&eacute;ro directement</span>
+                                </label>
+                                <p class="hint">D&eacute;sactiv&eacute; = le num&eacute;ro n'appara&icirc;t nulle part en clair sur le site.</p>
+                            </div>
+                            <div class="aform-group" style="margin-bottom:0;">
+                                <label class="atoggle">
+                                    <input type="checkbox" id="site-hide-whatsapp">
+                                    <span class="track"></span>
+                                    <span class="toggle-label">Masquer le num&eacute;ro WhatsApp</span>
+                                </label>
+                                <p class="hint">Le bouton "Contacter" ouvre quand m&ecirc;me WhatsApp (wa.me), sans jamais montrer le num&eacute;ro en clair.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/js/plugins/jquery.js"></script>
+    <script src="../assets/js/vendor/bootstrap.min.js"></script>
+    <script src="js/api.js"></script>
+    <script>
+        Auth.requireAuth();
+        fillUserChip();
+        document.querySelectorAll('.icon-btn[data-logout]').forEach(el => el.addEventListener('click', () => Auth.logout()));
+
+        async function loadProfile() {
+            const user = Auth.getUser();
+            document.getElementById('profile-name').value = user.name;
+            document.getElementById('profile-email').value = user.email;
+
+            const { settings } = await apiFetch('/settings/site');
+            document.getElementById('site-phone').value = settings.phone || '';
+            document.getElementById('site-whatsapp').value = settings.whatsapp || '';
+            document.getElementById('site-email').value = settings.email || '';
+            document.getElementById('site-address').value = settings.address || '';
+            document.getElementById('site-hours').value = settings.hours || '';
+            document.getElementById('site-show-phone').checked = !!settings.phone;
+            document.getElementById('site-hide-whatsapp').checked = !settings.whatsapp;
+        }
+
+        document.getElementById('save-all-btn').addEventListener('click', async () => {
+            const password = document.getElementById('profile-password').value;
+            const confirm = document.getElementById('profile-password-confirm').value;
+            if (password && password !== confirm) {
+                toast('Les mots de passe ne correspondent pas', 'error');
+                return;
+            }
+            try {
+                await apiFetch('/settings/profile', {
+                    method: 'PUT',
+                    body: JSON.stringify({
+                        name: document.getElementById('profile-name').value,
+                        email: document.getElementById('profile-email').value,
+                        ...(password && { newPassword: password }),
+                    }),
+                });
+                await apiFetch('/settings/site', {
+                    method: 'PUT',
+                    body: JSON.stringify({
+                        phone: document.getElementById('site-phone').value,
+                        whatsapp: document.getElementById('site-whatsapp').value,
+                        email: document.getElementById('site-email').value,
+                        address: document.getElementById('site-address').value,
+                        hours: document.getElementById('site-hours').value,
+                        showPhone: document.getElementById('site-show-phone').checked,
+                        hideWhatsapp: document.getElementById('site-hide-whatsapp').checked,
+                    }),
+                });
+                toast('Modifications enregistrées');
+                document.getElementById('profile-password').value = '';
+                document.getElementById('profile-password-confirm').value = '';
+            } catch (err) {
+                toast(err.message, 'error');
+            }
+        });
+
+        loadProfile().catch(err => toast(err.message, 'error'));
+    </script>
+</body>
+
+</html>

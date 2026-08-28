@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" type="image/x-icon" href="../assets/images/fav.svg">
+    <title>Modifier une annonce - AutoVault Admin</title>
+    <link rel="stylesheet" href="../assets/css/plugins/plugins.css">
+    <link rel="stylesheet" href="../assets/css/vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="../assets/fonts/rt-icon.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+
+<body class="admin-body">
+    <div class="admin-shell">
+        <aside class="admin-sidebar">
+            <div class="logo-area">
+                <a href="index.html"><img src="../assets/images/logo/logo-w.svg" alt="AutoVault"></a>
+            </div>
+            <ul class="admin-nav">
+                <li class="nav-section-label">Menu</li>
+                <li><a href="index.html"><i class="fa-solid fa-gauge"></i> Dashboard</a></li>
+                <li><a href="listings.html" class="active"><i class="fa-solid fa-car"></i> Annonces</a></li>
+                <li><a href="sales.html"><i class="fa-solid fa-cart-shopping"></i> Ventes</a></li>
+                <li><a href="appointments.html"><i class="fa-solid fa-calendar-check"></i> Rendez-vous</a></li>
+                <li><a href="payments.html"><i class="fa-solid fa-credit-card"></i> Paiements</a></li>
+                <li><a href="tickets.html"><i class="fa-solid fa-headset"></i> Support</a></li>
+                <li><a href="chat.html"><i class="fa-solid fa-comments"></i> Chat</a></li>
+                <li><a href="profile.html"><i class="fa-solid fa-gear"></i> Profil & Site</a></li>
+            </ul>
+            <div class="sidebar-footer">AutoVault Admin &middot; v1.0</div>
+        </aside>
+        <div class="admin-main">
+            <header class="admin-topbar">
+                <div class="search-box">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" placeholder="Rechercher...">
+                </div>
+                <div class="topbar-right">
+                    <a href="#" class="icon-btn"><i class="fa-regular fa-bell"></i><span class="dot"></span></a>
+                    <a href="#" class="icon-btn"><i class="fa-regular fa-envelope"></i></a>
+                    <a href="profile.html" class="profile-chip">
+                        <img src="../assets/images/team/01.webp" alt="Admin">
+                        <span>
+                            <span class="name" style="display:block;">Sarah Martinez</span>
+                            <span class="role">Administrateur</span>
+                        </span>
+                    </a>
+                </div>
+            </header>
+            <div class="admin-content">
+                <div class="admin-page-header">
+                    <div>
+                        <h1>Modifier l'annonce</h1>
+                        <div class="breadcrumb"><a href="index.html">Admin</a><span class="sep">/</span><a href="listings.html">Annonces</a><span class="sep">/</span>Modifier</div>
+                    </div>
+                    <div style="display:flex; gap:10px;">
+                        <a href="listings.html" class="abtn abtn-outline">Annuler</a>
+                        <button type="button" id="save-draft-btn" class="abtn abtn-outline" style="border:1px solid var(--color-border);"><i class="fa-regular fa-floppy-disk"></i> Enregistrer le brouillon</button>
+                        <button type="button" id="publish-btn" class="abtn abtn-primary" style="border:none;"><i class="fa-solid fa-check"></i> Publier</button>
+                    </div>
+                </div>
+
+                <div style="display:flex; gap:22px; flex-wrap:wrap; align-items:flex-start;">
+                    <div class="acard" style="flex:2; min-width:360px;">
+                        <div class="acard-header"><h2>Informations g&eacute;n&eacute;rales</h2></div>
+
+                        <div class="aform-group">
+                            <label>Type d'annonce</label>
+                            <div style="display:flex; gap:24px; align-items:center; height:44px;">
+                                <label style="display:flex; align-items:center; gap:8px; font-size:14px; color:var(--color-heading-1); cursor:pointer;">
+                                    <input type="radio" name="listing-type" id="type-vehicle" value="VEHICLE" checked style="width:16px; height:16px; accent-color:var(--color-primary);"> V&eacute;hicule
+                                </label>
+                                <label style="display:flex; align-items:center; gap:8px; font-size:14px; color:var(--color-heading-1); cursor:pointer;">
+                                    <input type="radio" name="listing-type" id="type-part" value="PART" style="width:16px; height:16px; accent-color:var(--color-primary);"> Pi&egrave;ce d&eacute;tach&eacute;e
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="aform-group">
+                            <label>Titre de l'annonce</label>
+                            <input type="text" id="field-title" class="aform-control" placeholder="ex: Thunderbolt Car">
+                        </div>
+
+                        <div class="aform-row">
+                            <div class="aform-group">
+                                <label>Prix ($)</label>
+                                <input type="number" id="field-price" class="aform-control" value="0">
+                            </div>
+                            <div class="aform-group">
+                                <label>Statut</label>
+                                <select id="field-status" class="aform-control">
+                                    <option>New</option>
+                                    <option>Used</option>
+                                    <option>Featured</option>
+                                    <option>Trending</option>
+                                    <option>In Stock</option>
+                                    <option>Available</option>
+                                    <option>Sold</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="aform-row" id="vehicle-fields">
+                            <div class="aform-group">
+                                <label>Kilom&eacute;trage</label>
+                                <input type="text" id="field-mileage" class="aform-control" placeholder="ex: 100 Miles">
+                            </div>
+                            <div class="aform-group">
+                                <label>Carburant</label>
+                                <select id="field-fuel" class="aform-control">
+                                    <option>Petrol</option>
+                                    <option>Diesel</option>
+                                    <option>Electric</option>
+                                    <option>Hybrid</option>
+                                </select>
+                            </div>
+                            <div class="aform-group">
+                                <label>Transmission</label>
+                                <select id="field-transmission" class="aform-control">
+                                    <option>Automatic</option>
+                                    <option>Manual</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="aform-group" id="part-fields" style="display:none;">
+                            <label>Cat&eacute;gorie</label>
+                            <input type="text" id="field-category" class="aform-control" placeholder="ex: Steering, Tires, Exhaust...">
+                        </div>
+
+                        <div class="aform-group">
+                            <label>Description</label>
+                            <textarea id="field-description" class="aform-control" rows="5" placeholder="D&eacute;crivez le v&eacute;hicule ou la pi&egrave;ce..."></textarea>
+                        </div>
+                    </div>
+
+                    <div style="flex:1; min-width:300px; display:flex; flex-direction:column; gap:22px;">
+                        <div class="acard" id="photos-card" style="display:none;">
+                            <div class="acard-header"><h2>Photos</h2></div>
+                            <div class="photo-grid" id="photo-grid">
+                                <div class="photo-slot add-slot" id="add-photo-slot">
+                                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                                    <span>Ajouter</span>
+                                </div>
+                            </div>
+                            <input type="file" id="photo-input" accept="image/*" multiple style="display:none;">
+                            <p class="hint">La premi&egrave;re photo est utilis&eacute;e comme image principale. Enregistrez l'annonce avant d'ajouter des photos.</p>
+                        </div>
+
+                        <div class="acard">
+                            <div class="acard-header"><h2>Visibilit&eacute;</h2></div>
+                            <div class="aform-group" style="margin-bottom:16px;">
+                                <label class="atoggle">
+                                    <input type="checkbox" id="field-featured">
+                                    <span class="track"></span>
+                                    <span class="toggle-label">Mettre en vedette</span>
+                                </label>
+                                <p class="hint">Maximum 6 annonces en vedette simultan&eacute;ment sur le site.</p>
+                            </div>
+                            <div class="aform-group" style="margin-bottom:0;">
+                                <label class="atoggle">
+                                    <input type="checkbox" id="field-published" checked>
+                                    <span class="track"></span>
+                                    <span class="toggle-label">Publier imm&eacute;diatement</span>
+                                </label>
+                                <p class="hint">D&eacute;sactiv&eacute; = enregistr&eacute; en brouillon, invisible sur le site public.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/js/plugins/jquery.js"></script>
+    <script src="../assets/js/vendor/bootstrap.min.js"></script>
+    <script src="js/api.js"></script>
+    <script>
+        Auth.requireAuth();
+        fillUserChip();
+        document.querySelectorAll('.icon-btn[data-logout]').forEach(el => el.addEventListener('click', () => Auth.logout()));
+
+        const params = new URLSearchParams(location.search);
+        const listingId = params.get('id');
+        let currentListing = null;
+
+        function toggleTypeFields() {
+            const isVehicle = document.getElementById('type-vehicle').checked;
+            document.getElementById('vehicle-fields').style.display = isVehicle ? 'flex' : 'none';
+            document.getElementById('part-fields').style.display = isVehicle ? 'none' : 'block';
+        }
+        document.getElementById('type-vehicle').addEventListener('change', toggleTypeFields);
+        document.getElementById('type-part').addEventListener('change', toggleTypeFields);
+
+        function renderPhotos(photos) {
+            const grid = document.getElementById('photo-grid');
+            const addSlot = document.getElementById('add-photo-slot');
+            grid.querySelectorAll('.photo-slot:not(.add-slot)').forEach(el => el.remove());
+            (photos || []).forEach(p => {
+                const div = document.createElement('div');
+                div.className = 'photo-slot';
+                div.innerHTML = `
+                    <img src="${resolveImg(p.url)}" alt="">
+                    ${p.isPrimary ? '<span class="primary-badge">Principale</span>' : ''}
+                    <div class="photo-remove" data-photo-id="${p.id}"><i class="fa-solid fa-xmark"></i></div>
+                `;
+                grid.insertBefore(div, addSlot);
+            });
+            grid.querySelectorAll('.photo-remove').forEach(btn => {
+                btn.onclick = async () => {
+                    await apiFetch(`/listings/photos/${btn.dataset.photoId}`, { method: 'DELETE' });
+                    await reloadListing();
+                };
+            });
+        }
+
+        async function reloadListing() {
+            if (!listingId) return;
+            const { listing } = await apiFetch(`/listings/${listingId}`);
+            currentListing = listing;
+            renderPhotos(listing.photos);
+        }
+
+        document.getElementById('add-photo-slot').addEventListener('click', () => {
+            if (!listingId) {
+                toast('Enregistrez d\'abord l\'annonce avant d\'ajouter des photos', 'error');
+                return;
+            }
+            document.getElementById('photo-input').click();
+        });
+
+        document.getElementById('photo-input').addEventListener('change', async (e) => {
+            const files = Array.from(e.target.files || []);
+            if (!files.length) return;
+            const formData = new FormData();
+            files.forEach(f => formData.append('photos', f));
+            try {
+                await apiFetch(`/listings/${listingId}/photos`, { method: 'POST', body: formData });
+                toast('Photos ajoutées');
+                await reloadListing();
+            } catch (err) {
+                toast(err.message, 'error');
+            }
+            e.target.value = '';
+        });
+
+        function collectPayload(publishStatus) {
+            return {
+                type: document.getElementById('type-vehicle').checked ? 'VEHICLE' : 'PART',
+                title: document.getElementById('field-title').value,
+                price: Number(document.getElementById('field-price').value),
+                status: document.getElementById('field-status').value,
+                mileage: document.getElementById('field-mileage').value,
+                fuel: document.getElementById('field-fuel').value,
+                transmission: document.getElementById('field-transmission').value,
+                category: document.getElementById('field-category').value,
+                description: document.getElementById('field-description').value,
+                featured: document.getElementById('field-featured').checked,
+                publishStatus,
+            };
+        }
+
+        async function saveListing(publishStatus) {
+            const payload = collectPayload(publishStatus);
+            if (!payload.title || !payload.price) {
+                toast('Titre et prix sont requis', 'error');
+                return;
+            }
+            try {
+                if (listingId) {
+                    await apiFetch(`/listings/${listingId}`, { method: 'PUT', body: JSON.stringify(payload) });
+                    toast('Annonce mise à jour');
+                } else {
+                    const { listing } = await apiFetch('/listings', { method: 'POST', body: JSON.stringify(payload) });
+                    toast('Annonce créée');
+                    window.location.href = `listing-edit.html?id=${listing.id}`;
+                    return;
+                }
+                window.location.href = 'listings.html';
+            } catch (err) {
+                toast(err.message, 'error');
+            }
+        }
+
+        document.getElementById('save-draft-btn').addEventListener('click', () => saveListing('DRAFT'));
+        document.getElementById('publish-btn').addEventListener('click', () => saveListing('PUBLISHED'));
+
+        (async () => {
+            toggleTypeFields();
+            if (listingId) {
+                document.getElementById('photos-card').style.display = 'block';
+                try {
+                    const { listing } = await apiFetch(`/listings/${listingId}`);
+                    currentListing = listing;
+                    document.getElementById(listing.type === 'VEHICLE' ? 'type-vehicle' : 'type-part').checked = true;
+                    document.getElementById('field-title').value = listing.title;
+                    document.getElementById('field-price').value = listing.price;
+                    document.getElementById('field-status').value = listing.status;
+                    document.getElementById('field-mileage').value = listing.mileage || '';
+                    if (listing.fuel) document.getElementById('field-fuel').value = listing.fuel;
+                    if (listing.transmission) document.getElementById('field-transmission').value = listing.transmission;
+                    document.getElementById('field-category').value = listing.category || '';
+                    document.getElementById('field-description').value = listing.description || '';
+                    document.getElementById('field-featured').checked = listing.featured;
+                    document.getElementById('field-published').checked = listing.publishStatus === 'PUBLISHED';
+                    toggleTypeFields();
+                    renderPhotos(listing.photos);
+                } catch (err) {
+                    toast(err.message, 'error');
+                }
+            }
+        })();
+    </script>
+</body>
+
+</html>

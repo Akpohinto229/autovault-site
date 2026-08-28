@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" type="image/x-icon" href="../assets/images/fav.svg">
+    <title>Dashboard - AutoVault Admin</title>
+    <link rel="stylesheet" href="../assets/css/plugins/plugins.css">
+    <link rel="stylesheet" href="../assets/css/vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="../assets/fonts/rt-icon.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+
+<body class="admin-body">
+    <div class="admin-shell">
+        <aside class="admin-sidebar">
+            <div class="logo-area">
+                <a href="index.html"><img src="../assets/images/logo/logo-w.svg" alt="AutoVault"></a>
+            </div>
+            <ul class="admin-nav">
+                <li class="nav-section-label">Menu</li>
+                <li><a href="index.html" class="active"><i class="fa-solid fa-gauge"></i> Dashboard</a></li>
+                <li><a href="listings.html"><i class="fa-solid fa-car"></i> Annonces</a></li>
+                <li><a href="sales.html"><i class="fa-solid fa-cart-shopping"></i> Ventes</a></li>
+                <li><a href="appointments.html"><i class="fa-solid fa-calendar-check"></i> Rendez-vous</a></li>
+                <li><a href="payments.html"><i class="fa-solid fa-credit-card"></i> Paiements</a></li>
+                <li><a href="tickets.html"><i class="fa-solid fa-headset"></i> Support</a></li>
+                <li><a href="chat.html"><i class="fa-solid fa-comments"></i> Chat</a></li>
+                <li><a href="profile.html"><i class="fa-solid fa-gear"></i> Profil & Site</a></li>
+            </ul>
+            <div class="sidebar-footer">AutoVault Admin &middot; v1.0</div>
+        </aside>
+        <div class="admin-main">
+            <header class="admin-topbar">
+                <div class="search-box">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" placeholder="Rechercher...">
+                </div>
+                <div class="topbar-right">
+                    <a href="#" class="icon-btn"><i class="fa-regular fa-bell"></i><span class="dot"></span></a>
+                    <a href="#" class="icon-btn"><i class="fa-regular fa-envelope"></i></a>
+                    <a href="profile.html" class="profile-chip">
+                        <img src="../assets/images/team/01.webp" alt="Admin">
+                        <span>
+                            <span class="name" style="display:block;">Sarah Martinez</span>
+                            <span class="role">Administrateur</span>
+                        </span>
+                    </a>
+                </div>
+            </header>
+            <div class="admin-content">
+                <div class="admin-page-header">
+                    <div>
+                        <h1>Tableau de bord</h1>
+                        <div class="breadcrumb"><a href="index.html">Admin</a><span class="sep">/</span>Dashboard</div>
+                    </div>
+                    <div style="display:flex; gap:10px;">
+                        <a href="#" class="abtn abtn-outline"><i class="fa-regular fa-calendar"></i> 7 derniers jours</a>
+                        <a href="listings.html" class="abtn abtn-primary"><i class="fa-solid fa-plus"></i> Nouvelle annonce</a>
+                    </div>
+                </div>
+
+                <div class="stat-grid">
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <div class="stat-icon"><i class="fa-solid fa-eye"></i></div>
+                            <span class="stat-trend up"><i class="fa-solid fa-arrow-up"></i> 12.4%</span>
+                        </div>
+                        <div class="stat-value" id="stat-visitors">&hellip;</div>
+                        <div class="stat-label">Visiteurs (site + appli), 7 derniers jours</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <div class="stat-icon blue"><i class="fa-solid fa-mobile-screen"></i></div>
+                        </div>
+                        <div class="stat-value" id="stat-platform-split">&hellip;</div>
+                        <div class="stat-label">Répartition Site web / Application</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <div class="stat-icon green"><i class="fa-solid fa-user-plus"></i></div>
+                        </div>
+                        <div class="stat-value" id="stat-registered">&hellip;</div>
+                        <div class="stat-label">Personnes inscrites (total)</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <div class="stat-icon purple"><i class="fa-solid fa-clock"></i></div>
+                            <span class="stat-trend down"><i class="fa-solid fa-arrow-down"></i> 2.0%</span>
+                        </div>
+                        <div class="stat-value">2m 41s</div>
+                        <div class="stat-label">Temps moyen avant action</div>
+                    </div>
+                </div>
+
+                <div class="row g-4" style="display:flex; gap:22px; flex-wrap:wrap; margin-bottom:24px;">
+                    <div class="acard" style="flex:2; min-width:340px;">
+                        <div class="acard-header">
+                            <h2>Visiteurs sur 7 jours</h2>
+                            <span class="abadge abadge-neutral">Site + Appli</span>
+                        </div>
+                        <div style="display:flex; align-items:flex-end; gap:14px; height:180px; padding-top:10px;">
+                            <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:8px;">
+                                <div style="width:100%; height:140px; display:flex; align-items:flex-end;"><div style="width:100%; background:var(--color-primary); border-radius:6px 6px 0 0; height:58%;"></div></div>
+                                <span style="font-size:12px; color:var(--color-body-2);">Lun</span>
+                            </div>
+                            <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:8px;">
+                                <div style="width:100%; height:140px; display:flex; align-items:flex-end;"><div style="width:100%; background:var(--color-primary); border-radius:6px 6px 0 0; height:71%;"></div></div>
+                                <span style="font-size:12px; color:var(--color-body-2);">Mar</span>
+                            </div>
+                            <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:8px;">
+                                <div style="width:100%; height:140px; display:flex; align-items:flex-end;"><div style="width:100%; background:var(--color-primary); border-radius:6px 6px 0 0; height:46%;"></div></div>
+                                <span style="font-size:12px; color:var(--color-body-2);">Mer</span>
+                            </div>
+                            <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:8px;">
+                                <div style="width:100%; height:140px; display:flex; align-items:flex-end;"><div style="width:100%; background:var(--color-primary); border-radius:6px 6px 0 0; height:83%;"></div></div>
+                                <span style="font-size:12px; color:var(--color-body-2);">Jeu</span>
+                            </div>
+                            <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:8px;">
+                                <div style="width:100%; height:140px; display:flex; align-items:flex-end;"><div style="width:100%; background:var(--color-primary); border-radius:6px 6px 0 0; height:64%;"></div></div>
+                                <span style="font-size:12px; color:var(--color-body-2);">Ven</span>
+                            </div>
+                            <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:8px;">
+                                <div style="width:100%; height:140px; display:flex; align-items:flex-end;"><div style="width:100%; background:#ffcfc0; border-radius:6px 6px 0 0; height:38%;"></div></div>
+                                <span style="font-size:12px; color:var(--color-body-2);">Sam</span>
+                            </div>
+                            <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:8px;">
+                                <div style="width:100%; height:140px; display:flex; align-items:flex-end;"><div style="width:100%; background:#ffcfc0; border-radius:6px 6px 0 0; height:29%;"></div></div>
+                                <span style="font-size:12px; color:var(--color-body-2);">Dim</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="acard" style="flex:1; min-width:260px;">
+                        <div class="acard-header">
+                            <h2>Taux de conversion</h2>
+                        </div>
+                        <div style="text-align:center; padding:10px 0 4px;">
+                            <div id="stat-conversion" style="font-family:var(--font-primary); font-size:38px; font-weight:700; color:var(--color-heading-1);">&hellip;</div>
+                            <p style="font-size:13px; color:var(--color-body-2); margin:6px 0 20px;">Visites &rarr; Contact / Ajout panier</p>
+                        </div>
+                        <div style="display:flex; justify-content:space-between; font-size:13px; padding:8px 0; border-top:1px solid var(--color-border);">
+                            <span>Clics "Contacter"</span><strong id="stat-contact-clicks" style="color:var(--color-heading-1);">&hellip;</strong>
+                        </div>
+                        <div style="display:flex; justify-content:space-between; font-size:13px; padding:8px 0; border-top:1px solid var(--color-border);">
+                            <span>Ajouts au panier</span><strong id="stat-add-to-cart" style="color:var(--color-heading-1);">&hellip;</strong>
+                        </div>
+                        <div style="display:flex; justify-content:space-between; font-size:13px; padding:8px 0; border-top:1px solid var(--color-border);">
+                            <span>Clics WhatsApp</span><strong id="stat-whatsapp-clicks" style="color:var(--color-heading-1);">&hellip;</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="acard">
+                    <div class="acard-header">
+                        <h2>Annonces les plus consultées</h2>
+                        <a href="listings.html" class="abtn abtn-outline abtn-sm">Voir toutes les annonces</a>
+                    </div>
+                    <div class="atable-wrap">
+                        <table class="atable">
+                            <thead>
+                                <tr><th>Annonce</th><th>Type</th><th>Vues</th><th>Prix</th><th>Statut</th></tr>
+                            </thead>
+                            <tbody id="top-listings-tbody">
+                                <tr><td colspan="5" class="hint">Chargement...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/js/plugins/jquery.js"></script>
+    <script src="../assets/js/vendor/bootstrap.min.js"></script>
+    <script src="js/api.js"></script>
+    <script>
+        Auth.requireAuth();
+        fillUserChip();
+        document.querySelectorAll('.icon-btn[data-logout]').forEach(el => el.addEventListener('click', () => Auth.logout()));
+
+        (async () => {
+            try {
+                const d = await apiFetch('/analytics/dashboard');
+                document.getElementById('stat-visitors').textContent = d.totalViews.toLocaleString('fr-CA');
+                const webPct = d.totalViews ? Math.round((d.webViews / d.totalViews) * 100) : 0;
+                document.getElementById('stat-platform-split').textContent = `${webPct}% / ${100 - webPct}%`;
+                document.getElementById('stat-registered').textContent = d.registeredUsers.toLocaleString('fr-CA');
+                document.getElementById('stat-conversion').textContent = `${d.conversionRate}%`;
+                document.getElementById('stat-contact-clicks').textContent = d.contactClicks;
+                document.getElementById('stat-add-to-cart').textContent = d.addToCart;
+                document.getElementById('stat-whatsapp-clicks').textContent = d.whatsappClicks;
+
+                const tbody = document.getElementById('top-listings-tbody');
+                if (!d.topListings.length) {
+                    tbody.innerHTML = '<tr><td colspan="5" class="hint">Aucune donnée de vue pour le moment.</td></tr>';
+                } else {
+                    tbody.innerHTML = d.topListings.map(l => `
+                        <tr>
+                            <td class="row-flex"><img class="cell-thumb" src="${resolveImg(l.photos[0]?.url)}" alt=""><span class="cell-title">${l.title}</span></td>
+                            <td>${l.type === 'VEHICLE' ? 'Véhicule' : 'Pièce'}</td>
+                            <td>${l.views}</td>
+                            <td>$${l.price.toLocaleString('fr-CA')}</td>
+                            <td><span class="abadge ${l.publishStatus === 'DRAFT' ? 'abadge-warning' : (l.featured ? 'abadge-primary' : 'abadge-success')}">${l.publishStatus === 'DRAFT' ? 'Brouillon' : (l.featured ? 'En vedette' : 'Publiée')}</span></td>
+                        </tr>
+                    `).join('');
+                }
+            } catch (err) {
+                toast(err.message, 'error');
+            }
+        })();
+    </script>
+</body>
+
+</html>

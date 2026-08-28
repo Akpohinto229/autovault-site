@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" type="image/x-icon" href="../assets/images/fav.svg">
+    <title>Rendez-vous - AutoVault Admin</title>
+    <link rel="stylesheet" href="../assets/css/plugins/plugins.css">
+    <link rel="stylesheet" href="../assets/css/vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="../assets/fonts/rt-icon.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+
+<body class="admin-body">
+    <div class="admin-shell">
+        <aside class="admin-sidebar">
+            <div class="logo-area">
+                <a href="index.html"><img src="../assets/images/logo/logo-w.svg" alt="AutoVault"></a>
+            </div>
+            <ul class="admin-nav">
+                <li class="nav-section-label">Menu</li>
+                <li><a href="index.html"><i class="fa-solid fa-gauge"></i> Dashboard</a></li>
+                <li><a href="listings.html"><i class="fa-solid fa-car"></i> Annonces</a></li>
+                <li><a href="sales.html"><i class="fa-solid fa-cart-shopping"></i> Ventes</a></li>
+                <li><a href="appointments.html" class="active"><i class="fa-solid fa-calendar-check"></i> Rendez-vous</a></li>
+                <li><a href="payments.html"><i class="fa-solid fa-credit-card"></i> Paiements</a></li>
+                <li><a href="tickets.html"><i class="fa-solid fa-headset"></i> Support</a></li>
+                <li><a href="chat.html"><i class="fa-solid fa-comments"></i> Chat</a></li>
+                <li><a href="profile.html"><i class="fa-solid fa-gear"></i> Profil & Site</a></li>
+            </ul>
+            <div class="sidebar-footer">AutoVault Admin &middot; v1.0</div>
+        </aside>
+        <div class="admin-main">
+            <header class="admin-topbar">
+                <div class="search-box">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" placeholder="Rechercher...">
+                </div>
+                <div class="topbar-right">
+                    <a href="#" class="icon-btn"><i class="fa-regular fa-bell"></i><span class="dot"></span></a>
+                    <a href="#" class="icon-btn"><i class="fa-regular fa-envelope"></i></a>
+                    <a href="profile.html" class="profile-chip">
+                        <img src="../assets/images/team/01.webp" alt="Admin">
+                        <span>
+                            <span class="name" style="display:block;">Sarah Martinez</span>
+                            <span class="role">Administrateur</span>
+                        </span>
+                    </a>
+                </div>
+            </header>
+            <div class="admin-content">
+                <div class="admin-page-header">
+                    <div>
+                        <h1>Rendez-vous</h1>
+                        <div class="breadcrumb"><a href="index.html">Admin</a><span class="sep">/</span>Rendez-vous</div>
+                    </div>
+                    <a href="#" class="abtn abtn-primary"><i class="fa-solid fa-plus"></i> Nouveau rendez-vous</a>
+                </div>
+
+                <div class="atabs nav" role="tablist">
+                    <a href="#tab-liste" class="active" data-bs-toggle="tab" role="tab">Liste</a>
+                    <a href="#tab-types" data-bs-toggle="tab" role="tab">Types &amp; disponibilit&eacute;s</a>
+                </div>
+
+                <div class="tab-content">
+                    <div class="tab-pane fade show active" id="tab-liste" role="tabpanel">
+                        <div class="acard">
+                            <div class="acard-header">
+                                <h2>Rendez-vous &agrave; venir</h2>
+                                <select id="appt-status-filter" class="aform-control" style="height:38px; width:auto;">
+                                    <option value="">Tous les statuts</option>
+                                    <option value="CONFIRMED">Confirmé</option>
+                                    <option value="PENDING">En attente</option>
+                                    <option value="CANCELLED">Annulé</option>
+                                </select>
+                            </div>
+                            <div class="atable-wrap">
+                                <table class="atable">
+                                    <thead><tr><th>Client</th><th>Type</th><th>Date</th><th>Heure</th><th>Statut</th><th>Actions</th></tr></thead>
+                                    <tbody id="appointments-tbody">
+                                        <tr><td colspan="6" class="hint">Chargement...</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="tab-types" role="tabpanel">
+                        <div style="display:flex; gap:22px; flex-wrap:wrap; align-items:flex-start;">
+                            <div class="acard" style="flex:1; min-width:300px;">
+                                <div class="acard-header"><h2>Types de rendez-vous</h2></div>
+                                <div id="types-list" style="display:flex; flex-direction:column; gap:10px; margin-bottom:18px;">
+                                    <p class="hint">Chargement...</p>
+                                </div>
+                                <div style="display:flex; gap:8px;">
+                                    <input type="text" id="new-type-name" class="aform-control" placeholder="Nom du nouveau type">
+                                    <button type="button" id="add-type-btn" class="abtn abtn-outline abtn-sm" style="white-space:nowrap;"><i class="fa-solid fa-plus"></i> Ajouter</button>
+                                </div>
+                            </div>
+
+                            <div class="acard" style="flex:1; min-width:300px;">
+                                <div class="acard-header"><h2>Disponibilit&eacute;s</h2></div>
+                                <div class="aform-group">
+                                    <label>Jours ouverts (cliquer pour activer/d&eacute;sactiver)</label>
+                                    <div id="days-row" style="display:flex; gap:8px; flex-wrap:wrap;"></div>
+                                </div>
+                                <div class="aform-row">
+                                    <div class="aform-group">
+                                        <label>De</label>
+                                        <input type="time" id="avail-open" class="aform-control" value="10:00">
+                                    </div>
+                                    <div class="aform-group">
+                                        <label>&Agrave;</label>
+                                        <input type="time" id="avail-close" class="aform-control" value="20:00">
+                                    </div>
+                                </div>
+                                <button type="button" id="save-availability-btn" class="abtn abtn-primary" style="border:none; width:100%; justify-content:center;">Enregistrer les disponibilit&eacute;s</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/js/plugins/jquery.js"></script>
+    <script src="../assets/js/vendor/bootstrap.min.js"></script>
+    <script src="js/api.js"></script>
+    <script>
+        Auth.requireAuth();
+        fillUserChip();
+        document.querySelectorAll('.icon-btn[data-logout]').forEach(el => el.addEventListener('click', () => Auth.logout()));
+
+        const STATUS_LABEL = {
+            CONFIRMED: ['Confirmé', 'abadge-success'],
+            PENDING: ['En attente', 'abadge-warning'],
+            CANCELLED: ['Annulé', 'abadge-danger'],
+        };
+        const DAY_LABELS = ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'];
+
+        async function loadAppointments() {
+            const status = document.getElementById('appt-status-filter').value;
+            const { appointments } = await apiFetch(`/appointments${status ? `?status=${status}` : ''}`);
+            const tbody = document.getElementById('appointments-tbody');
+            tbody.innerHTML = appointments.length ? appointments.map(a => {
+                const [label, cls] = STATUS_LABEL[a.status] || ['—', 'abadge-neutral'];
+                let actions = '<span class="hint">—</span>';
+                if (a.status === 'PENDING') {
+                    actions = `
+                        <a href="#" class="abtn abtn-outline abtn-sm confirm-btn" data-id="${a.id}">Confirmer</a>
+                        <a href="#" class="abtn abtn-danger-outline abtn-icon cancel-btn" data-id="${a.id}" title="Refuser"><i class="fa-solid fa-xmark"></i></a>`;
+                } else if (a.status === 'CONFIRMED') {
+                    actions = `<a href="#" class="abtn abtn-danger-outline abtn-icon cancel-btn" data-id="${a.id}" title="Annuler"><i class="fa-solid fa-xmark"></i></a>`;
+                }
+                return `
+                    <tr>
+                        <td class="cell-title">${a.customerName}</td>
+                        <td><span class="abadge abadge-info">${a.type.name}</span></td>
+                        <td>${a.date}</td>
+                        <td>${a.time}</td>
+                        <td><span class="abadge ${cls}">${label}</span></td>
+                        <td>${actions}</td>
+                    </tr>`;
+            }).join('') : '<tr><td colspan="6" class="hint">Aucun rendez-vous.</td></tr>';
+
+            tbody.querySelectorAll('.confirm-btn').forEach(btn => btn.onclick = (e) => { e.preventDefault(); updateStatus(btn.dataset.id, 'CONFIRMED'); });
+            tbody.querySelectorAll('.cancel-btn').forEach(btn => btn.onclick = (e) => { e.preventDefault(); updateStatus(btn.dataset.id, 'CANCELLED'); });
+        }
+
+        async function updateStatus(id, status) {
+            try {
+                await apiFetch(`/appointments/${id}/status`, { method: 'PUT', body: JSON.stringify({ status }) });
+                toast('Rendez-vous mis à jour');
+                loadAppointments();
+            } catch (err) {
+                toast(err.message, 'error');
+            }
+        }
+
+        document.getElementById('appt-status-filter').addEventListener('change', loadAppointments);
+
+        async function loadTypes() {
+            const { types } = await apiFetch('/appointments/types');
+            const list = document.getElementById('types-list');
+            list.innerHTML = types.map(t => `
+                <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid var(--color-border);">
+                    <span style="font-size:14px; color:var(--color-heading-1); font-weight:500;">${t.name}</span>
+                    <label class="atoggle"><input type="checkbox" class="type-toggle" data-id="${t.id}" ${t.enabled ? 'checked' : ''}><span class="track"></span></label>
+                </div>
+            `).join('');
+            list.querySelectorAll('.type-toggle').forEach(chk => {
+                chk.onchange = async () => {
+                    await apiFetch(`/appointments/types/${chk.dataset.id}`, { method: 'PUT', body: JSON.stringify({ enabled: chk.checked }) });
+                    toast('Type mis à jour');
+                };
+            });
+        }
+
+        document.getElementById('add-type-btn').addEventListener('click', async () => {
+            const input = document.getElementById('new-type-name');
+            if (!input.value.trim()) return;
+            try {
+                await apiFetch('/appointments/types', { method: 'POST', body: JSON.stringify({ name: input.value.trim() }) });
+                input.value = '';
+                toast('Type ajouté');
+                loadTypes();
+            } catch (err) {
+                toast(err.message, 'error');
+            }
+        });
+
+        let availabilityState = [];
+
+        async function loadAvailability() {
+            const { availability } = await apiFetch('/appointments/availability');
+            availabilityState = availability;
+            renderDays();
+            const openDay = availability.find(d => d.isOpen);
+            if (openDay) {
+                document.getElementById('avail-open').value = openDay.openTime;
+                document.getElementById('avail-close').value = openDay.closeTime;
+            }
+        }
+
+        function renderDays() {
+            const row = document.getElementById('days-row');
+            row.innerHTML = availabilityState.map(d => `
+                <span class="abadge ${d.isOpen ? 'abadge-primary' : 'abadge-neutral'} day-chip" data-day="${d.dayOfWeek}" style="cursor:pointer;">${DAY_LABELS[d.dayOfWeek]}</span>
+            `).join('');
+            row.querySelectorAll('.day-chip').forEach(chip => {
+                chip.onclick = () => {
+                    const day = availabilityState.find(d => d.dayOfWeek === Number(chip.dataset.day));
+                    day.isOpen = !day.isOpen;
+                    renderDays();
+                };
+            });
+        }
+
+        document.getElementById('save-availability-btn').addEventListener('click', async () => {
+            const openTime = document.getElementById('avail-open').value;
+            const closeTime = document.getElementById('avail-close').value;
+            const days = availabilityState.map(d => ({ ...d, openTime, closeTime }));
+            try {
+                await apiFetch('/appointments/availability', { method: 'PUT', body: JSON.stringify({ days }) });
+                toast('Disponibilités enregistrées');
+                loadAvailability();
+            } catch (err) {
+                toast(err.message, 'error');
+            }
+        });
+
+        Promise.all([loadAppointments(), loadTypes(), loadAvailability()]).catch(err => toast(err.message, 'error'));
+    </script>
+</body>
+
+</html>

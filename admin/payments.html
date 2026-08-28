@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" type="image/x-icon" href="../assets/images/fav.svg">
+    <title>Paiements - AutoVault Admin</title>
+    <link rel="stylesheet" href="../assets/css/plugins/plugins.css">
+    <link rel="stylesheet" href="../assets/css/vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="../assets/fonts/rt-icon.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+
+<body class="admin-body">
+    <div class="admin-shell">
+        <aside class="admin-sidebar">
+            <div class="logo-area">
+                <a href="index.html"><img src="../assets/images/logo/logo-w.svg" alt="AutoVault"></a>
+            </div>
+            <ul class="admin-nav">
+                <li class="nav-section-label">Menu</li>
+                <li><a href="index.html"><i class="fa-solid fa-gauge"></i> Dashboard</a></li>
+                <li><a href="listings.html"><i class="fa-solid fa-car"></i> Annonces</a></li>
+                <li><a href="sales.html"><i class="fa-solid fa-cart-shopping"></i> Ventes</a></li>
+                <li><a href="appointments.html"><i class="fa-solid fa-calendar-check"></i> Rendez-vous</a></li>
+                <li><a href="payments.html" class="active"><i class="fa-solid fa-credit-card"></i> Paiements</a></li>
+                <li><a href="tickets.html"><i class="fa-solid fa-headset"></i> Support</a></li>
+                <li><a href="chat.html"><i class="fa-solid fa-comments"></i> Chat</a></li>
+                <li><a href="profile.html"><i class="fa-solid fa-gear"></i> Profil & Site</a></li>
+            </ul>
+            <div class="sidebar-footer">AutoVault Admin &middot; v1.0</div>
+        </aside>
+        <div class="admin-main">
+            <header class="admin-topbar">
+                <div class="search-box">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" placeholder="Rechercher...">
+                </div>
+                <div class="topbar-right">
+                    <a href="#" class="icon-btn"><i class="fa-regular fa-bell"></i><span class="dot"></span></a>
+                    <a href="#" class="icon-btn"><i class="fa-regular fa-envelope"></i></a>
+                    <a href="profile.html" class="profile-chip">
+                        <img src="../assets/images/team/01.webp" alt="Admin">
+                        <span>
+                            <span class="name" style="display:block;">Sarah Martinez</span>
+                            <span class="role">Administrateur</span>
+                        </span>
+                    </a>
+                </div>
+            </header>
+            <div class="admin-content">
+                <div class="admin-page-header">
+                    <div>
+                        <h1>Paiements</h1>
+                        <div class="breadcrumb"><a href="index.html">Admin</a><span class="sep">/</span>Paiements</div>
+                    </div>
+                    <button type="button" id="save-payments-btn" class="abtn abtn-primary" style="border:none;"><i class="fa-solid fa-check"></i> Enregistrer</button>
+                </div>
+
+                <div style="display:flex; gap:22px; flex-wrap:wrap; align-items:flex-start;">
+                    <div style="flex:2; min-width:360px; display:flex; flex-direction:column; gap:22px;">
+
+                        <div class="acard">
+                            <div class="acard-header">
+                                <h2><i class="fa-brands fa-stripe-s" style="color:#635bff; margin-right:8px;"></i>Stripe</h2>
+                                <label class="atoggle"><input type="checkbox" id="stripe-enabled" checked><span class="track"></span></label>
+                            </div>
+                            <div class="aform-row">
+                                <div class="aform-group">
+                                    <label>Cl&eacute; publique (publishable key)</label>
+                                    <input type="text" id="stripe-key" class="aform-control" placeholder="pk_live_...">
+                                </div>
+                                <div class="aform-group">
+                                    <label>Mode</label>
+                                    <select id="stripe-mode" class="aform-control">
+                                        <option value="test">Test</option>
+                                        <option value="live">Production</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <p class="hint">La cl&eacute; secr&egrave;te ne se configure pas ici &mdash; elle vit c&ocirc;t&eacute; serveur (variables d'environnement), jamais dans la base de donn&eacute;es.</p>
+                        </div>
+
+                        <div class="acard">
+                            <div class="acard-header">
+                                <h2><i class="fa-brands fa-paypal" style="color:#003087; margin-right:8px;"></i>PayPal</h2>
+                                <label class="atoggle"><input type="checkbox" id="paypal-enabled" checked><span class="track"></span></label>
+                            </div>
+                            <div class="aform-row">
+                                <div class="aform-group">
+                                    <label>Client ID</label>
+                                    <input type="text" id="paypal-client-id" class="aform-control" placeholder="Client ID PayPal">
+                                </div>
+                                <div class="aform-group">
+                                    <label>Mode</label>
+                                    <select id="paypal-mode" class="aform-control">
+                                        <option value="sandbox">Sandbox (test)</option>
+                                        <option value="live">Live</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="acard">
+                            <div class="acard-header">
+                                <h2><i class="fa-solid fa-building-columns" style="margin-right:8px;"></i>Paiement hors ligne</h2>
+                                <label class="atoggle"><input type="checkbox" id="offline-enabled" checked><span class="track"></span></label>
+                            </div>
+                            <p class="hint" style="margin-bottom:16px;">Le client choisit ce mode &agrave; la caisse : il re&ccedil;oit vos coordonn&eacute;es de paiement et envoie un r&eacute;capitulatif de commande par email plut&ocirc;t que de payer en ligne imm&eacute;diatement.</p>
+                            <div class="aform-group">
+                                <label>Instructions / coordonn&eacute;es de paiement</label>
+                                <textarea id="offline-instructions" class="aform-control" rows="4" placeholder="ex: Virement bancaire &mdash; IBAN: ..., B&eacute;n&eacute;ficiaire: AutoVault Inc."></textarea>
+                            </div>
+                            <div class="aform-group" style="margin-bottom:0;">
+                                <label>Email de r&eacute;ception des commandes</label>
+                                <input type="email" id="offline-email" class="aform-control">
+                                <p class="hint">Le bouton "R&eacute;sumer la commande" c&ocirc;t&eacute; client ouvrira un email pr&eacute;-rempli vers cette adresse.</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div style="flex:1; min-width:280px;">
+                        <div class="acard">
+                            <div class="acard-header"><h2>Aper&ccedil;u client</h2></div>
+                            <p class="hint" style="margin-bottom:14px;">Ce que le client verra &agrave; la caisse :</p>
+                            <div style="display:flex; flex-direction:column; gap:10px;">
+                                <div style="border:1px solid var(--color-border); border-radius:8px; padding:12px; display:flex; align-items:center; gap:10px; font-size:14px; font-weight:600; color:var(--color-heading-1);">
+                                    <i class="fa-brands fa-stripe-s" style="color:#635bff;"></i> Carte bancaire (Stripe)
+                                </div>
+                                <div style="border:1px solid var(--color-border); border-radius:8px; padding:12px; display:flex; align-items:center; gap:10px; font-size:14px; font-weight:600; color:var(--color-heading-1);">
+                                    <i class="fa-brands fa-paypal" style="color:#003087;"></i> PayPal
+                                </div>
+                                <div style="border:1px solid var(--color-border); border-radius:8px; padding:12px; display:flex; align-items:center; gap:10px; font-size:14px; font-weight:600; color:var(--color-heading-1);">
+                                    <i class="fa-solid fa-building-columns"></i> Paiement hors ligne (par email)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/js/plugins/jquery.js"></script>
+    <script src="../assets/js/vendor/bootstrap.min.js"></script>
+    <script src="js/api.js"></script>
+    <script>
+        Auth.requireAuth();
+        fillUserChip();
+        document.querySelectorAll('.icon-btn[data-logout]').forEach(el => el.addEventListener('click', () => Auth.logout()));
+
+        async function loadPayments() {
+            const { settings: s } = await apiFetch('/settings/payment');
+            document.getElementById('stripe-enabled').checked = s.stripeEnabled;
+            document.getElementById('stripe-key').value = s.stripePublicKey || '';
+            document.getElementById('stripe-mode').value = s.stripeMode;
+            document.getElementById('paypal-enabled').checked = s.paypalEnabled;
+            document.getElementById('paypal-client-id').value = s.paypalClientId || '';
+            document.getElementById('paypal-mode').value = s.paypalMode;
+            document.getElementById('offline-enabled').checked = s.offlineEnabled;
+            document.getElementById('offline-instructions').value = s.offlineInstructions;
+            document.getElementById('offline-email').value = s.offlineEmail;
+        }
+
+        document.getElementById('save-payments-btn').addEventListener('click', async () => {
+            try {
+                await apiFetch('/settings/payment', {
+                    method: 'PUT',
+                    body: JSON.stringify({
+                        stripeEnabled: document.getElementById('stripe-enabled').checked,
+                        stripePublicKey: document.getElementById('stripe-key').value,
+                        stripeMode: document.getElementById('stripe-mode').value,
+                        paypalEnabled: document.getElementById('paypal-enabled').checked,
+                        paypalClientId: document.getElementById('paypal-client-id').value,
+                        paypalMode: document.getElementById('paypal-mode').value,
+                        offlineEnabled: document.getElementById('offline-enabled').checked,
+                        offlineInstructions: document.getElementById('offline-instructions').value,
+                        offlineEmail: document.getElementById('offline-email').value,
+                    }),
+                });
+                toast('Paramètres de paiement enregistrés');
+            } catch (err) {
+                toast(err.message, 'error');
+            }
+        });
+
+        loadPayments().catch(err => toast(err.message, 'error'));
+    </script>
+</body>
+
+</html>

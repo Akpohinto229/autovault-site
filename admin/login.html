@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" type="image/x-icon" href="../assets/images/fav.svg">
+    <title>Connexion Admin - AutoVault</title>
+    <link rel="stylesheet" href="../assets/css/plugins/plugins.css">
+    <link rel="stylesheet" href="../assets/css/vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="../assets/fonts/rt-icon.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+
+<body class="admin-body">
+    <div style="min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px;">
+        <div class="acard" style="max-width:400px; width:100%; padding:40px 36px;">
+            <div style="text-align:center; margin-bottom:26px;">
+                <img src="../assets/images/logo/logo.svg" alt="AutoVault" style="height:34px;">
+            </div>
+            <h1 style="font-family:var(--font-primary); font-size:22px; font-weight:600; color:var(--color-heading-1); text-align:center; margin:0 0 6px;">Espace Administration</h1>
+            <p style="font-size:13px; color:var(--color-body-2); text-align:center; margin:0 0 28px;">Connectez-vous pour gérer AutoVault.</p>
+
+            <p id="login-error" style="display:none; background:rgba(255,0,3,0.08); color:var(--color-danger); font-size:13px; padding:10px 14px; border-radius:8px; margin-bottom:18px;"></p>
+            <form id="login-form">
+                <div class="aform-group">
+                    <label>Email</label>
+                    <input type="email" id="login-email" class="aform-control" placeholder="admin@autovault.com" value="admin@autovault.com" required>
+                </div>
+                <div class="aform-group">
+                    <label>Mot de passe</label>
+                    <input type="password" id="login-password" class="aform-control" placeholder="••••••••" value="Admin1234!" required>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:22px;">
+                    <label style="display:flex; align-items:center; gap:8px; font-size:13px; color:var(--color-body);">
+                        <input type="checkbox" style="accent-color:var(--color-primary);"> Se souvenir de moi
+                    </label>
+                    <a href="#" style="font-size:13px; color:var(--color-primary); font-weight:600; text-decoration:none;">Mot de passe oublié ?</a>
+                </div>
+                <button type="submit" id="login-submit" class="abtn abtn-primary" style="width:100%; justify-content:center; border:none;">Se connecter</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="../assets/js/plugins/jquery.js"></script>
+    <script src="../assets/js/vendor/bootstrap.min.js"></script>
+    <script src="js/api.js"></script>
+    <script>
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            const errorBox = document.getElementById('login-error');
+            const submitBtn = document.getElementById('login-submit');
+            errorBox.style.display = 'none';
+            submitBtn.textContent = 'Connexion...';
+            try {
+                const data = await apiFetch('/auth/admin-login', {
+                    method: 'POST',
+                    body: JSON.stringify({ email, password }),
+                });
+                Auth.setSession(data);
+                window.location.href = 'index.html';
+            } catch (err) {
+                errorBox.textContent = err.message;
+                errorBox.style.display = 'block';
+                submitBtn.textContent = 'Se connecter';
+            }
+        });
+    </script>
+</body>
+
+</html>

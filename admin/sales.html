@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" type="image/x-icon" href="../assets/images/fav.svg">
+    <title>Ventes - AutoVault Admin</title>
+    <link rel="stylesheet" href="../assets/css/plugins/plugins.css">
+    <link rel="stylesheet" href="../assets/css/vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="../assets/fonts/rt-icon.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+
+<body class="admin-body">
+    <div class="admin-shell">
+        <aside class="admin-sidebar">
+            <div class="logo-area">
+                <a href="index.html"><img src="../assets/images/logo/logo-w.svg" alt="AutoVault"></a>
+            </div>
+            <ul class="admin-nav">
+                <li class="nav-section-label">Menu</li>
+                <li><a href="index.html"><i class="fa-solid fa-gauge"></i> Dashboard</a></li>
+                <li><a href="listings.html"><i class="fa-solid fa-car"></i> Annonces</a></li>
+                <li><a href="sales.html" class="active"><i class="fa-solid fa-cart-shopping"></i> Ventes</a></li>
+                <li><a href="appointments.html"><i class="fa-solid fa-calendar-check"></i> Rendez-vous</a></li>
+                <li><a href="payments.html"><i class="fa-solid fa-credit-card"></i> Paiements</a></li>
+                <li><a href="tickets.html"><i class="fa-solid fa-headset"></i> Support</a></li>
+                <li><a href="chat.html"><i class="fa-solid fa-comments"></i> Chat</a></li>
+                <li><a href="profile.html"><i class="fa-solid fa-gear"></i> Profil & Site</a></li>
+            </ul>
+            <div class="sidebar-footer">AutoVault Admin &middot; v1.0</div>
+        </aside>
+        <div class="admin-main">
+            <header class="admin-topbar">
+                <div class="search-box">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" placeholder="Rechercher...">
+                </div>
+                <div class="topbar-right">
+                    <a href="#" class="icon-btn"><i class="fa-regular fa-bell"></i><span class="dot"></span></a>
+                    <a href="#" class="icon-btn"><i class="fa-regular fa-envelope"></i></a>
+                    <a href="profile.html" class="profile-chip">
+                        <img src="../assets/images/team/01.webp" alt="Admin">
+                        <span>
+                            <span class="name" style="display:block;">Sarah Martinez</span>
+                            <span class="role">Administrateur</span>
+                        </span>
+                    </a>
+                </div>
+            </header>
+            <div class="admin-content">
+                <div class="admin-page-header">
+                    <div>
+                        <h1>Ventes</h1>
+                        <div class="breadcrumb"><a href="index.html">Admin</a><span class="sep">/</span>Ventes</div>
+                    </div>
+                    <a href="#" class="abtn abtn-outline"><i class="fa-regular fa-file-export"></i> Exporter</a>
+                </div>
+
+                <div class="stat-grid">
+                    <div class="stat-card">
+                        <div class="stat-top"><div class="stat-icon green"><i class="fa-solid fa-sack-dollar"></i></div></div>
+                        <div class="stat-value" id="stat-total-sales">&hellip;</div>
+                        <div class="stat-label">Total des ventes ce mois</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-top"><div class="stat-icon"><i class="fa-solid fa-receipt"></i></div></div>
+                        <div class="stat-value" id="stat-order-count">&hellip;</div>
+                        <div class="stat-label">Commandes ce mois</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-top"><div class="stat-icon blue"><i class="fa-solid fa-car"></i></div></div>
+                        <div class="stat-value" id="stat-vehicles-sold">&hellip;</div>
+                        <div class="stat-label">V&eacute;hicules vendus</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-top"><div class="stat-icon purple"><i class="fa-solid fa-gear"></i></div></div>
+                        <div class="stat-value" id="stat-parts-sold">&hellip;</div>
+                        <div class="stat-label">Pi&egrave;ces vendues</div>
+                    </div>
+                </div>
+
+                <div class="acard">
+                    <div class="acard-header">
+                        <h2>Commandes</h2>
+                        <select id="status-filter" class="aform-control" style="height:38px; width:auto;">
+                            <option value="">Tous les statuts</option>
+                            <option value="PENDING">En attente</option>
+                            <option value="PAID">Pay&eacute;e</option>
+                            <option value="PROCESSING">En traitement</option>
+                            <option value="DELIVERED">Livr&eacute;e</option>
+                            <option value="CANCELLED">Annul&eacute;e</option>
+                            <option value="REFUNDED">Rembours&eacute;e</option>
+                        </select>
+                    </div>
+                    <div class="atable-wrap">
+                        <table class="atable">
+                            <thead>
+                                <tr><th>Commande</th><th>Client</th><th>Article</th><th>Montant</th><th>Date</th><th>Statut</th><th></th></tr>
+                            </thead>
+                            <tbody id="orders-tbody">
+                                <tr><td colspan="7" class="hint">Chargement...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/js/plugins/jquery.js"></script>
+    <script src="../assets/js/vendor/bootstrap.min.js"></script>
+    <script src="js/api.js"></script>
+    <script>
+        Auth.requireAuth();
+        fillUserChip();
+        document.querySelectorAll('.icon-btn[data-logout]').forEach(el => el.addEventListener('click', () => Auth.logout()));
+
+        const STATUS_LABEL = {
+            PENDING: ['En attente', 'abadge-warning'],
+            PAID: ['Payée', 'abadge-success'],
+            PROCESSING: ['En traitement', 'abadge-info'],
+            DELIVERED: ['Livrée', 'abadge-neutral'],
+            CANCELLED: ['Annulée', 'abadge-danger'],
+            REFUNDED: ['Remboursée', 'abadge-danger'],
+        };
+
+        function fmtDate(iso) {
+            return new Date(iso).toLocaleDateString('fr-CA', { day: '2-digit', month: 'short', year: 'numeric' });
+        }
+
+        async function loadSummary() {
+            const s = await apiFetch('/orders/admin/summary');
+            document.getElementById('stat-total-sales').textContent = `$${s.totalSales.toLocaleString('fr-CA')}`;
+            document.getElementById('stat-order-count').textContent = s.orderCount;
+            document.getElementById('stat-vehicles-sold').textContent = s.vehiclesSold;
+            document.getElementById('stat-parts-sold').textContent = s.partsSold;
+        }
+
+        async function loadOrders() {
+            const status = document.getElementById('status-filter').value;
+            const { orders } = await apiFetch(`/orders${status ? `?status=${status}` : ''}`);
+            const tbody = document.getElementById('orders-tbody');
+            tbody.innerHTML = orders.length ? orders.map(o => {
+                const [label, cls] = STATUS_LABEL[o.status] || ['—', 'abadge-neutral'];
+                const itemsLabel = o.items.map(i => i.title).join(', ');
+                return `
+                    <tr>
+                        <td class="cell-title">#${o.orderNumber}</td>
+                        <td>${o.customerName}</td>
+                        <td>${itemsLabel}</td>
+                        <td>$${o.total.toLocaleString('fr-CA')}</td>
+                        <td>${fmtDate(o.createdAt)}</td>
+                        <td><span class="abadge ${cls}">${label}</span></td>
+                        <td><a href="sales-detail.html?id=${o.id}" class="abtn abtn-outline abtn-sm">Détail</a></td>
+                    </tr>`;
+            }).join('') : '<tr><td colspan="7" class="hint">Aucune commande.</td></tr>';
+        }
+
+        document.getElementById('status-filter').addEventListener('change', () => loadOrders().catch(err => toast(err.message, 'error')));
+
+        Promise.all([loadSummary(), loadOrders()]).catch(err => toast(err.message, 'error'));
+    </script>
+</body>
+
+</html>

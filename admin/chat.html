@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" type="image/x-icon" href="../assets/images/fav.svg">
+    <title>Chat - AutoVault Admin</title>
+    <link rel="stylesheet" href="../assets/css/plugins/plugins.css">
+    <link rel="stylesheet" href="../assets/css/vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="../assets/fonts/rt-icon.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+
+<body class="admin-body">
+    <div class="admin-shell">
+        <aside class="admin-sidebar">
+            <div class="logo-area">
+                <a href="index.html"><img src="../assets/images/logo/logo-w.svg" alt="AutoVault"></a>
+            </div>
+            <ul class="admin-nav">
+                <li class="nav-section-label">Menu</li>
+                <li><a href="index.html"><i class="fa-solid fa-gauge"></i> Dashboard</a></li>
+                <li><a href="listings.html"><i class="fa-solid fa-car"></i> Annonces</a></li>
+                <li><a href="sales.html"><i class="fa-solid fa-cart-shopping"></i> Ventes</a></li>
+                <li><a href="appointments.html"><i class="fa-solid fa-calendar-check"></i> Rendez-vous</a></li>
+                <li><a href="payments.html"><i class="fa-solid fa-credit-card"></i> Paiements</a></li>
+                <li><a href="tickets.html"><i class="fa-solid fa-headset"></i> Support</a></li>
+                <li><a href="chat.html" class="active"><i class="fa-solid fa-comments"></i> Chat</a></li>
+                <li><a href="profile.html"><i class="fa-solid fa-gear"></i> Profil & Site</a></li>
+            </ul>
+            <div class="sidebar-footer">AutoVault Admin &middot; v1.0</div>
+        </aside>
+        <div class="admin-main">
+            <header class="admin-topbar">
+                <div class="search-box">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" placeholder="Rechercher...">
+                </div>
+                <div class="topbar-right">
+                    <a href="#" class="icon-btn"><i class="fa-regular fa-bell"></i><span class="dot"></span></a>
+                    <a href="#" class="icon-btn"><i class="fa-regular fa-envelope"></i></a>
+                    <a href="profile.html" class="profile-chip">
+                        <img src="../assets/images/team/01.webp" alt="Admin">
+                        <span>
+                            <span class="name" style="display:block;">Sarah Martinez</span>
+                            <span class="role">Administrateur</span>
+                        </span>
+                    </a>
+                </div>
+            </header>
+            <div class="admin-content">
+                <div class="admin-page-header">
+                    <div>
+                        <h1>Chat en direct</h1>
+                        <div class="breadcrumb"><a href="index.html">Admin</a><span class="sep">/</span>Chat</div>
+                    </div>
+                    <label class="atoggle">
+                        <input type="checkbox" checked>
+                        <span class="track"></span>
+                        <span class="toggle-label">En ligne</span>
+                    </label>
+                </div>
+
+                <div class="acard" style="padding:0; overflow:hidden;">
+                    <div style="display:flex; min-height:560px;">
+
+                        <div style="width:300px; flex-shrink:0; border-right:1px solid var(--color-border); display:flex; flex-direction:column;">
+                            <div style="padding:16px; border-bottom:1px solid var(--color-border);">
+                                <div class="search-box" style="max-width:none;">
+                                    <i class="fa-solid fa-search"></i>
+                                    <input type="text" placeholder="Rechercher une conversation...">
+                                </div>
+                            </div>
+                            <div id="conversations-list" style="overflow-y:auto; flex:1;">
+                                <p class="hint" style="padding:16px;">Chargement...</p>
+                            </div>
+                        </div>
+
+                        <div style="flex:1; display:flex; flex-direction:column; min-width:0;">
+                            <div id="thread-header" style="padding:16px 20px; border-bottom:1px solid var(--color-border); display:flex; align-items:center; gap:12px;">
+                                <p class="hint">S&eacute;lectionnez une conversation.</p>
+                            </div>
+
+                            <div id="thread-messages" style="flex:1; padding:20px; overflow-y:auto; display:flex; flex-direction:column; gap:14px;"></div>
+
+                            <div style="padding:14px 20px; border-top:1px solid var(--color-border);">
+                                <div style="display:flex; gap:8px; margin-bottom:10px;">
+                                    <span class="abadge abadge-neutral quick-reply" style="cursor:pointer;">Bonjour, comment puis-je vous aider ?</span>
+                                    <span class="abadge abadge-neutral quick-reply" style="cursor:pointer;">Un instant, je v&eacute;rifie &ccedil;a</span>
+                                    <span class="abadge abadge-neutral quick-reply" style="cursor:pointer;">Merci de votre patience</span>
+                                </div>
+                                <div style="display:flex; gap:10px;">
+                                    <input type="text" id="chat-input" class="aform-control" placeholder="&Eacute;crire un message...">
+                                    <a href="#" id="chat-send-btn" class="abtn abtn-primary abtn-icon"><i class="fa-regular fa-paper-plane"></i></a>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/js/plugins/jquery.js"></script>
+    <script src="../assets/js/vendor/bootstrap.min.js"></script>
+    <script src="js/api.js"></script>
+    <script src="http://127.0.0.1:4000/socket.io/socket.io.js"></script>
+    <script>
+        Auth.requireAuth();
+        fillUserChip();
+        document.querySelectorAll('.icon-btn[data-logout]').forEach(el => el.addEventListener('click', () => Auth.logout()));
+
+        const socket = io('http://127.0.0.1:4000');
+        let activeConversationId = null;
+        let conversations = [];
+
+        socket.on('connect', () => socket.emit('join-admin'));
+
+        function timeAgo(iso) {
+            return new Date(iso).toLocaleString('fr-CA', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+        }
+
+        function renderConversations() {
+            const list = document.getElementById('conversations-list');
+            if (!conversations.length) {
+                list.innerHTML = '<p class="hint" style="padding:16px;">Aucune conversation pour le moment.</p>';
+                return;
+            }
+            list.innerHTML = conversations.map(c => `
+                <div class="conv-item" data-id="${c.id}" style="display:flex; gap:10px; padding:14px 16px; cursor:pointer; border-bottom:1px solid var(--color-border); ${c.id === activeConversationId ? 'background:rgba(255,54,0,0.06); border-left:3px solid var(--color-primary);' : ''}">
+                    <div style="width:40px; height:40px; border-radius:50%; background:var(--color-gray); display:flex; align-items:center; justify-content:center; font-weight:700; color:var(--color-heading-1); flex-shrink:0;">${c.customerName.charAt(0)}</div>
+                    <div style="min-width:0;">
+                        <p style="margin:0; font-weight:600; font-size:13px; color:var(--color-heading-1);">${c.customerName}</p>
+                        <p style="margin:2px 0 0; font-size:12px; color:var(--color-body-2);">${timeAgo(c.lastMessageAt)}</p>
+                    </div>
+                </div>
+            `).join('');
+            list.querySelectorAll('.conv-item').forEach(el => {
+                el.onclick = () => openConversation(Number(el.dataset.id));
+            });
+        }
+
+        async function loadConversations() {
+            const { conversations: list } = await apiFetch('/chat/conversations');
+            conversations = list;
+            renderConversations();
+        }
+
+        function renderMessages(messages) {
+            const box = document.getElementById('thread-messages');
+            box.innerHTML = messages.map(m => `
+                <div style="align-self:${m.sender === 'ADMIN' ? 'flex-end' : 'flex-start'}; max-width:70%; background:${m.sender === 'ADMIN' ? 'var(--color-primary)' : 'var(--color-gray)'}; color:${m.sender === 'ADMIN' ? '#fff' : 'inherit'}; border-radius:12px; padding:10px 14px; font-size:14px;">
+                    ${m.message}
+                </div>
+            `).join('');
+            box.scrollTop = box.scrollHeight;
+        }
+
+        async function openConversation(id) {
+            activeConversationId = id;
+            renderConversations();
+            const conv = conversations.find(c => c.id === id);
+            document.getElementById('thread-header').innerHTML = `
+                <div style="width:38px; height:38px; border-radius:50%; background:var(--color-gray); display:flex; align-items:center; justify-content:center; font-weight:700; color:var(--color-heading-1);">${conv.customerName.charAt(0)}</div>
+                <div>
+                    <p style="margin:0; font-weight:600; font-size:14px; color:var(--color-heading-1);">${conv.customerName}</p>
+                    <p style="margin:0; font-size:12px; color:var(--color-body-2);">${conv.customerEmail || ''}</p>
+                </div>`;
+            const { messages } = await apiFetch(`/chat/conversations/${id}/messages`);
+            renderMessages(messages);
+            socket.emit('join', id);
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const text = input.value.trim();
+            if (!text || !activeConversationId) return;
+            socket.emit('message', { conversationId: activeConversationId, sender: 'ADMIN', message: text });
+            input.value = '';
+        }
+
+        document.getElementById('chat-send-btn').addEventListener('click', (e) => { e.preventDefault(); sendMessage(); });
+        document.getElementById('chat-input').addEventListener('keydown', (e) => { if (e.key === 'Enter') sendMessage(); });
+        document.querySelectorAll('.quick-reply').forEach(el => {
+            el.addEventListener('click', () => { document.getElementById('chat-input').value = el.textContent; });
+        });
+
+        socket.on('message', (msg) => {
+            if (msg.conversationId === activeConversationId) {
+                const box = document.getElementById('thread-messages');
+                box.insertAdjacentHTML('beforeend', `
+                    <div style="align-self:${msg.sender === 'ADMIN' ? 'flex-end' : 'flex-start'}; max-width:70%; background:${msg.sender === 'ADMIN' ? 'var(--color-primary)' : 'var(--color-gray)'}; color:${msg.sender === 'ADMIN' ? '#fff' : 'inherit'}; border-radius:12px; padding:10px 14px; font-size:14px;">
+                        ${msg.message}
+                    </div>`);
+                box.scrollTop = box.scrollHeight;
+            }
+        });
+
+        socket.on('new-message', () => loadConversations());
+
+        loadConversations().catch(err => toast(err.message, 'error'));
+    </script>
+</body>
+
+</html>

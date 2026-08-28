@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" type="image/x-icon" href="../assets/images/fav.svg">
+    <title>Détail du ticket - AutoVault Admin</title>
+    <link rel="stylesheet" href="../assets/css/plugins/plugins.css">
+    <link rel="stylesheet" href="../assets/css/vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="../assets/fonts/rt-icon.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+
+<body class="admin-body">
+    <div class="admin-shell">
+        <aside class="admin-sidebar">
+            <div class="logo-area">
+                <a href="index.html"><img src="../assets/images/logo/logo-w.svg" alt="AutoVault"></a>
+            </div>
+            <ul class="admin-nav">
+                <li class="nav-section-label">Menu</li>
+                <li><a href="index.html"><i class="fa-solid fa-gauge"></i> Dashboard</a></li>
+                <li><a href="listings.html"><i class="fa-solid fa-car"></i> Annonces</a></li>
+                <li><a href="sales.html"><i class="fa-solid fa-cart-shopping"></i> Ventes</a></li>
+                <li><a href="appointments.html"><i class="fa-solid fa-calendar-check"></i> Rendez-vous</a></li>
+                <li><a href="payments.html"><i class="fa-solid fa-credit-card"></i> Paiements</a></li>
+                <li><a href="tickets.html" class="active"><i class="fa-solid fa-headset"></i> Support</a></li>
+                <li><a href="chat.html"><i class="fa-solid fa-comments"></i> Chat</a></li>
+                <li><a href="profile.html"><i class="fa-solid fa-gear"></i> Profil & Site</a></li>
+            </ul>
+            <div class="sidebar-footer">AutoVault Admin &middot; v1.0</div>
+        </aside>
+        <div class="admin-main">
+            <header class="admin-topbar">
+                <div class="search-box">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" placeholder="Rechercher...">
+                </div>
+                <div class="topbar-right">
+                    <a href="#" class="icon-btn"><i class="fa-regular fa-bell"></i><span class="dot"></span></a>
+                    <a href="#" class="icon-btn"><i class="fa-regular fa-envelope"></i></a>
+                    <a href="profile.html" class="profile-chip">
+                        <img src="../assets/images/team/01.webp" alt="Admin">
+                        <span>
+                            <span class="name" style="display:block;">Sarah Martinez</span>
+                            <span class="role">Administrateur</span>
+                        </span>
+                    </a>
+                </div>
+            </header>
+            <div class="admin-content">
+                <div class="admin-page-header">
+                    <div>
+                        <h1 id="ticket-title">Ticket</h1>
+                        <div class="breadcrumb"><a href="index.html">Admin</a><span class="sep">/</span><a href="tickets.html">Support</a><span class="sep">/</span><span id="ticket-breadcrumb"></span></div>
+                    </div>
+                    <div style="display:flex; gap:10px;">
+                        <select id="ticket-status-select" class="aform-control" style="height:42px; width:auto;">
+                            <option value="OPEN">Ouvert</option>
+                            <option value="IN_PROGRESS">En cours</option>
+                            <option value="RESOLVED">Résolu</option>
+                            <option value="CLOSED">Fermé</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div style="display:flex; gap:22px; flex-wrap:wrap; align-items:flex-start;">
+                    <div class="acard" style="flex:2; min-width:360px;">
+                        <div class="acard-header">
+                            <h2 id="ticket-subject">&hellip;</h2>
+                            <span id="ticket-status-badge" class="abadge abadge-warning">&hellip;</span>
+                        </div>
+
+                        <div id="messages-list" style="margin-bottom:18px;">
+                            <p class="hint">Chargement...</p>
+                        </div>
+
+                        <div class="aform-group" style="margin-bottom:12px;">
+                            <label>R&eacute;pondre</label>
+                            <textarea id="reply-text" class="aform-control" rows="4" placeholder="&Eacute;crire une r&eacute;ponse..."></textarea>
+                        </div>
+                        <button type="button" id="send-reply-btn" class="abtn abtn-primary" style="border:none;"><i class="fa-regular fa-paper-plane"></i> Envoyer la r&eacute;ponse</button>
+                    </div>
+
+                    <div style="flex:1; min-width:280px; display:flex; flex-direction:column; gap:22px;">
+                        <div class="acard">
+                            <div class="acard-header"><h2>D&eacute;tails</h2></div>
+                            <div class="aform-group">
+                                <label>Priorit&eacute;</label>
+                                <select id="ticket-priority-select" class="aform-control">
+                                    <option value="NORMAL">Normale</option>
+                                    <option value="URGENT">Urgente</option>
+                                </select>
+                            </div>
+                            <div class="aform-group" style="margin-bottom:0;">
+                                <label>Cat&eacute;gorie</label>
+                                <select id="ticket-category-select" class="aform-control">
+                                    <option>Facturation</option>
+                                    <option>Livraison</option>
+                                    <option>V&eacute;hicule</option>
+                                    <option>Pi&egrave;ce</option>
+                                    <option>Autre</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="acard">
+                            <div class="acard-header"><h2>Client</h2></div>
+                            <p id="ticket-cust-name" style="margin:0 0 6px; font-weight:600; color:var(--color-heading-1);">&hellip;</p>
+                            <p id="ticket-cust-email" style="margin:0; font-size:13px;"></p>
+                        </div>
+                        <button type="button" id="save-details-btn" class="abtn abtn-outline" style="width:100%; justify-content:center;">Enregistrer priorit&eacute;/cat&eacute;gorie/statut</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/js/plugins/jquery.js"></script>
+    <script src="../assets/js/vendor/bootstrap.min.js"></script>
+    <script src="js/api.js"></script>
+    <script>
+        Auth.requireAuth();
+        fillUserChip();
+        document.querySelectorAll('.icon-btn[data-logout]').forEach(el => el.addEventListener('click', () => Auth.logout()));
+
+        const STATUS_LABEL = {
+            OPEN: ['Ouvert', 'abadge-warning'],
+            IN_PROGRESS: ['En cours', 'abadge-info'],
+            RESOLVED: ['Résolu', 'abadge-success'],
+            CLOSED: ['Fermé', 'abadge-neutral'],
+        };
+
+        const ticketId = new URLSearchParams(location.search).get('id');
+
+        function renderMessages(messages) {
+            document.getElementById('messages-list').innerHTML = messages.map(m => {
+                const isAdmin = m.sender === 'ADMIN';
+                return `
+                    <div style="display:flex; gap:12px; margin-bottom:14px; ${isAdmin ? 'flex-direction:row-reverse;' : ''}">
+                        <div style="width:38px; height:38px; border-radius:50%; background:${isAdmin ? 'var(--color-primary)' : 'var(--color-gray)'}; display:flex; align-items:center; justify-content:center; color:${isAdmin ? '#fff' : 'var(--color-heading-1)'}; font-weight:700; flex-shrink:0;">${isAdmin ? 'A' : 'C'}</div>
+                        <div style="background:${isAdmin ? 'rgba(255,54,0,0.08)' : 'var(--color-gray)'}; border-radius:10px; padding:12px 14px; flex:1;">
+                            <p style="margin:0 0 4px; font-weight:600; color:var(--color-heading-1); font-size:13px;">${isAdmin ? 'Vous (admin)' : 'Client'} <span style="font-weight:400; color:var(--color-body-2);">&middot; ${new Date(m.createdAt).toLocaleString('fr-CA')}</span></p>
+                            <p style="margin:0; font-size:14px;">${m.message}</p>
+                        </div>
+                    </div>`;
+            }).join('');
+        }
+
+        async function loadTicket() {
+            const { ticket } = await apiFetch(`/tickets/${ticketId}`);
+            document.getElementById('ticket-title').textContent = `Ticket #${ticket.id}`;
+            document.getElementById('ticket-breadcrumb').textContent = `#${ticket.id}`;
+            document.getElementById('ticket-subject').textContent = ticket.subject;
+            const [label, cls] = STATUS_LABEL[ticket.status] || ['—', 'abadge-neutral'];
+            document.getElementById('ticket-status-badge').textContent = label;
+            document.getElementById('ticket-status-badge').className = `abadge ${cls}`;
+            document.getElementById('ticket-status-select').value = ticket.status;
+            document.getElementById('ticket-priority-select').value = ticket.priority;
+            document.getElementById('ticket-category-select').value = ticket.category;
+            document.getElementById('ticket-cust-name').textContent = ticket.customerName;
+            document.getElementById('ticket-cust-email').innerHTML = `<i class="fa-regular fa-envelope" style="width:16px;"></i> ${ticket.customerEmail}`;
+            renderMessages(ticket.messages);
+        }
+
+        document.getElementById('send-reply-btn').addEventListener('click', async () => {
+            const text = document.getElementById('reply-text').value.trim();
+            if (!text) return;
+            try {
+                await apiFetch(`/tickets/${ticketId}/messages`, { method: 'POST', body: JSON.stringify({ message: text }) });
+                document.getElementById('reply-text').value = '';
+                toast('Réponse envoyée');
+                loadTicket();
+            } catch (err) {
+                toast(err.message, 'error');
+            }
+        });
+
+        document.getElementById('save-details-btn').addEventListener('click', async () => {
+            try {
+                await apiFetch(`/tickets/${ticketId}`, {
+                    method: 'PUT',
+                    body: JSON.stringify({
+                        status: document.getElementById('ticket-status-select').value,
+                        priority: document.getElementById('ticket-priority-select').value,
+                        category: document.getElementById('ticket-category-select').value,
+                    }),
+                });
+                toast('Ticket mis à jour');
+                loadTicket();
+            } catch (err) {
+                toast(err.message, 'error');
+            }
+        });
+
+        loadTicket().catch(err => toast(err.message, 'error'));
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" type="image/x-icon" href="../assets/images/fav.svg">
+    <title>Support - AutoVault Admin</title>
+    <link rel="stylesheet" href="../assets/css/plugins/plugins.css">
+    <link rel="stylesheet" href="../assets/css/vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="../assets/fonts/rt-icon.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+
+<body class="admin-body">
+    <div class="admin-shell">
+        <aside class="admin-sidebar">
+            <div class="logo-area">
+                <a href="index.html"><img src="../assets/images/logo/logo-w.svg" alt="AutoVault"></a>
+            </div>
+            <ul class="admin-nav">
+                <li class="nav-section-label">Menu</li>
+                <li><a href="index.html"><i class="fa-solid fa-gauge"></i> Dashboard</a></li>
+                <li><a href="listings.html"><i class="fa-solid fa-car"></i> Annonces</a></li>
+                <li><a href="sales.html"><i class="fa-solid fa-cart-shopping"></i> Ventes</a></li>
+                <li><a href="appointments.html"><i class="fa-solid fa-calendar-check"></i> Rendez-vous</a></li>
+                <li><a href="payments.html"><i class="fa-solid fa-credit-card"></i> Paiements</a></li>
+                <li><a href="tickets.html" class="active"><i class="fa-solid fa-headset"></i> Support</a></li>
+                <li><a href="chat.html"><i class="fa-solid fa-comments"></i> Chat</a></li>
+                <li><a href="profile.html"><i class="fa-solid fa-gear"></i> Profil & Site</a></li>
+            </ul>
+            <div class="sidebar-footer">AutoVault Admin &middot; v1.0</div>
+        </aside>
+        <div class="admin-main">
+            <header class="admin-topbar">
+                <div class="search-box">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" placeholder="Rechercher...">
+                </div>
+                <div class="topbar-right">
+                    <a href="#" class="icon-btn"><i class="fa-regular fa-bell"></i><span class="dot"></span></a>
+                    <a href="#" class="icon-btn"><i class="fa-regular fa-envelope"></i></a>
+                    <a href="profile.html" class="profile-chip">
+                        <img src="../assets/images/team/01.webp" alt="Admin">
+                        <span>
+                            <span class="name" style="display:block;">Sarah Martinez</span>
+                            <span class="role">Administrateur</span>
+                        </span>
+                    </a>
+                </div>
+            </header>
+            <div class="admin-content">
+                <div class="admin-page-header">
+                    <div>
+                        <h1>Tickets d'assistance</h1>
+                        <div class="breadcrumb"><a href="index.html">Admin</a><span class="sep">/</span>Support</div>
+                    </div>
+                    <select id="ticket-status-filter" class="aform-control" style="height:42px; width:auto;">
+                        <option value="">Tous les statuts</option>
+                        <option value="OPEN">Ouvert</option>
+                        <option value="IN_PROGRESS">En cours</option>
+                        <option value="RESOLVED">Résolu</option>
+                        <option value="CLOSED">Fermé</option>
+                    </select>
+                </div>
+
+                <div class="acard">
+                    <div class="atable-wrap">
+                        <table class="atable">
+                            <thead><tr><th>Client</th><th>Sujet</th><th>Cat&eacute;gorie</th><th>Priorit&eacute;</th><th>Date</th><th>Statut</th><th></th></tr></thead>
+                            <tbody id="tickets-tbody">
+                                <tr><td colspan="7" class="hint">Chargement...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/js/plugins/jquery.js"></script>
+    <script src="../assets/js/vendor/bootstrap.min.js"></script>
+    <script src="js/api.js"></script>
+    <script>
+        Auth.requireAuth();
+        fillUserChip();
+        document.querySelectorAll('.icon-btn[data-logout]').forEach(el => el.addEventListener('click', () => Auth.logout()));
+
+        const STATUS_LABEL = {
+            OPEN: ['Ouvert', 'abadge-warning'],
+            IN_PROGRESS: ['En cours', 'abadge-info'],
+            RESOLVED: ['Résolu', 'abadge-success'],
+            CLOSED: ['Fermé', 'abadge-neutral'],
+        };
+        const PRIORITY_LABEL = { NORMAL: ['Normale', 'abadge-neutral'], URGENT: ['Urgente', 'abadge-danger'] };
+
+        async function loadTickets() {
+            const status = document.getElementById('ticket-status-filter').value;
+            const { tickets } = await apiFetch(`/tickets${status ? `?status=${status}` : ''}`);
+            const tbody = document.getElementById('tickets-tbody');
+            tbody.innerHTML = tickets.length ? tickets.map(t => {
+                const [sLabel, sCls] = STATUS_LABEL[t.status] || ['—', 'abadge-neutral'];
+                const [pLabel, pCls] = PRIORITY_LABEL[t.priority] || ['—', 'abadge-neutral'];
+                return `
+                    <tr>
+                        <td class="cell-title">${t.customerName}</td>
+                        <td>${t.subject}</td>
+                        <td><span class="abadge abadge-neutral">${t.category}</span></td>
+                        <td><span class="abadge ${pCls}">${pLabel}</span></td>
+                        <td>${new Date(t.createdAt).toLocaleDateString('fr-CA', { day: '2-digit', month: 'short', year: 'numeric' })}</td>
+                        <td><span class="abadge ${sCls}">${sLabel}</span></td>
+                        <td><a href="ticket-detail.html?id=${t.id}" class="abtn abtn-outline abtn-sm">Ouvrir</a></td>
+                    </tr>`;
+            }).join('') : '<tr><td colspan="7" class="hint">Aucun ticket.</td></tr>';
+        }
+
+        document.getElementById('ticket-status-filter').addEventListener('change', loadTickets);
+        loadTickets().catch(err => toast(err.message, 'error'));
+    </script>
+</body>
+
+</html>
