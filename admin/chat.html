@@ -107,17 +107,24 @@
     <script src="../assets/js/plugins/jquery.js"></script>
     <script src="../assets/js/vendor/bootstrap.min.js"></script>
     <script src="js/api.js"></script>
-    <script src="http://127.0.0.1:4000/socket.io/socket.io.js"></script>
     <script>
         Auth.requireAuth();
         fillUserChip();
         document.querySelectorAll('.icon-btn[data-logout]').forEach(el => el.addEventListener('click', () => Auth.logout()));
 
-        const socket = io('http://127.0.0.1:4000');
+        const SOCKET_ORIGIN = API_BASE.replace('/api', '');
         let activeConversationId = null;
         let conversations = [];
+        let socket;
 
-        socket.on('connect', () => socket.emit('join-admin'));
+        const socketScript = document.createElement('script');
+        socketScript.src = `${SOCKET_ORIGIN}/socket.io/socket.io.js`;
+        socketScript.onload = () => {
+            socket = io(SOCKET_ORIGIN);
+            socket.on('connect', () => socket.emit('join-admin'));
+            wireSocketEvents();
+        };
+        document.head.appendChild(socketScript);
 
         function timeAgo(iso) {
             return new Date(iso).toLocaleString('fr-CA', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
@@ -171,13 +178,13 @@
                 </div>`;
             const { messages } = await apiFetch(`/chat/conversations/${id}/messages`);
             renderMessages(messages);
-            socket.emit('join', id);
+            if (socket) socket.emit('join', id);
         }
 
         function sendMessage() {
             const input = document.getElementById('chat-input');
             const text = input.value.trim();
-            if (!text || !activeConversationId) return;
+            if (!text || !activeConversationId || !socket) return;
             socket.emit('message', { conversationId: activeConversationId, sender: 'ADMIN', message: text });
             input.value = '';
         }
@@ -188,18 +195,20 @@
             el.addEventListener('click', () => { document.getElementById('chat-input').value = el.textContent; });
         });
 
-        socket.on('message', (msg) => {
-            if (msg.conversationId === activeConversationId) {
-                const box = document.getElementById('thread-messages');
-                box.insertAdjacentHTML('beforeend', `
-                    <div style="align-self:${msg.sender === 'ADMIN' ? 'flex-end' : 'flex-start'}; max-width:70%; background:${msg.sender === 'ADMIN' ? 'var(--color-primary)' : 'var(--color-gray)'}; color:${msg.sender === 'ADMIN' ? '#fff' : 'inherit'}; border-radius:12px; padding:10px 14px; font-size:14px;">
-                        ${msg.message}
-                    </div>`);
-                box.scrollTop = box.scrollHeight;
-            }
-        });
+        function wireSocketEvents() {
+            socket.on('message', (msg) => {
+                if (msg.conversationId === activeConversationId) {
+                    const box = document.getElementById('thread-messages');
+                    box.insertAdjacentHTML('beforeend', `
+                        <div style="align-self:${msg.sender === 'ADMIN' ? 'flex-end' : 'flex-start'}; max-width:70%; background:${msg.sender === 'ADMIN' ? 'var(--color-primary)' : 'var(--color-gray)'}; color:${msg.sender === 'ADMIN' ? '#fff' : 'inherit'}; border-radius:12px; padding:10px 14px; font-size:14px;">
+                            ${msg.message}
+                        </div>`);
+                    box.scrollTop = box.scrollHeight;
+                }
+            });
 
-        socket.on('new-message', () => loadConversations());
+            socket.on('new-message', () => loadConversations());
+        }
 
         loadConversations().catch(err => toast(err.message, 'error'));
     </script>

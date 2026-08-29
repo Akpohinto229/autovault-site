@@ -1,7 +1,9 @@
 // Shared API helper for the AutoVault admin backoffice.
 // Handles auth token storage, fetch wrapping, and route guarding.
 
-const API_BASE = 'http://127.0.0.1:4000/api';
+const API_BASE = ['localhost', '127.0.0.1'].includes(location.hostname)
+    ? 'http://127.0.0.1:4000/api'
+    : 'https://autovault-api-29rp.onrender.com/api';
 
 const Auth = {
   getToken() {
@@ -85,6 +87,6 @@ function fillUserChip() {
 function resolveImg(url) {
   if (!url) return '../assets/images/portfolio/04.webp';
   if (url.startsWith('/static-assets/')) return '../assets/images/' + url.replace('/static-assets/', '');
-  if (url.startsWith('/uploads/')) return 'http://127.0.0.1:4000' + url;
+  if (url.startsWith('/uploads/')) return API_BASE.replace('/api', '') + url;
   return url;
 }

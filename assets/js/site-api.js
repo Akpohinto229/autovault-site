@@ -1,5 +1,8 @@
 // Shared API helper for the AutoVault public site (customer-facing).
-const AV_API_BASE = 'http://127.0.0.1:4000/api';
+// Uses the local backend during development, the live Render API once deployed.
+const AV_API_BASE = ['localhost', '127.0.0.1'].includes(location.hostname)
+    ? 'http://127.0.0.1:4000/api'
+    : 'https://autovault-api-29rp.onrender.com/api';
 
 const SiteAuth = {
   getToken() { return localStorage.getItem('av_token'); },
